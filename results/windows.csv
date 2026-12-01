@@ -1,0 +1,241 @@
+recording,start_s,stop_s,acf,candidate_bpm,near_rail_samples,large_transient,screen_pass,screen_reason
+S01_sit_apx_r1,1,9,0.26907173,101.69492,0,False,False,Weak periodicity
+S01_sit_apx_r1,6,14,0.3554817,99.173554,0,False,True,Pass
+S01_sit_apx_r1,11,19,0.23316208,70.588235,0,False,False,Weak periodicity
+S01_sit_apx_r1,16,24,0.65970785,95.238095,0,False,True,Pass
+S01_sit_apx_r1,21,29,0.47795476,100,0,False,True,Pass
+S01_sit_apx_r2,1,9,0.20926414,85.106383,0,False,False,Weak periodicity
+S01_sit_apx_r2,6,14,0.55694362,105.26316,0,False,False,Rate differs from selected cluster
+S01_sit_apx_r2,11,19,0.44967677,91.603053,0,False,True,Pass
+S01_sit_apx_r2,16,24,0.33444503,95.238095,0,False,False,Weak periodicity
+S01_sit_apx_r2,21,29,0.51454689,89.552239,0,False,True,Pass
+S01_sit_apx_r3,1,9,0.75838676,96,0,False,True,Pass
+S01_sit_apx_r3,6,14,0.802542,96,0,False,True,Pass
+S01_sit_apx_r3,11,19,0.67825401,95.238095,0,False,True,Pass
+S01_sit_apx_r3,16,24,0.52342405,93.75,0,False,True,Pass
+S01_sit_apx_r3,21,29,0.4690872,90.225564,0,False,True,Pass
+S01_sit_pul_r1,1,9,0.28409105,73.170732,0,False,False,Weak periodicity
+S01_sit_pul_r1,6,14,0.25438331,96,0,False,False,Weak periodicity
+S01_sit_pul_r1,11,19,0.1660976,93.75,0,False,False,Weak periodicity
+S01_sit_pul_r1,16,24,0.71810585,90.909091,0,False,True,Pass
+S01_sit_pul_r1,21,29,0.45579383,93.75,0,False,True,Pass
+S01_sit_pul_r2,1,9,0.29983685,90.909091,0,False,False,Weak periodicity
+S01_sit_pul_r2,6,14,0.30975727,93.023256,0,False,False,Weak periodicity
+S01_sit_pul_r2,11,19,0.30437614,91.603053,0,False,False,Weak periodicity
+S01_sit_pul_r2,16,24,0.3340919,90.225564,0,False,False,Weak periodicity
+S01_sit_pul_r2,21,29,0.64552325,88.235294,0,False,True,Pass
+S01_sit_pul_r3,1,9,0.59490182,90.225564,0,False,True,Pass
+S01_sit_pul_r3,6,14,0.41500481,101.69492,0,False,True,Pass
+S01_sit_pul_r3,11,19,0.2297392,96,0,False,False,Weak periodicity
+S01_sit_pul_r3,16,24,0.5370975,93.023256,0,False,True,Pass
+S01_sit_pul_r3,21,29,0.63864558,91.603053,0,False,True,Pass
+S01_sup_apx_r1,1,9,0.27989457,67.41573,0,False,False,Weak periodicity
+S01_sup_apx_r1,6,14,0.3162036,83.916084,0,False,False,Weak periodicity
+S01_sup_apx_r1,11,19,0.58297051,75.949367,0,False,True,Pass
+S01_sup_apx_r1,16,24,0.32796247,76.433121,0,False,False,Weak periodicity
+S01_sup_apx_r1,21,29,0.42282021,77.922078,0,False,True,Pass
+S01_sup_apx_r2,1,9,0.33303973,64.516129,0,False,False,Weak periodicity
+S01_sup_apx_r2,6,14,0.27546561,73.170732,0,False,False,Weak periodicity
+S01_sup_apx_r2,11,19,0.26736997,71.428571,0,False,False,Weak periodicity
+S01_sup_apx_r2,16,24,0.3166596,75.949367,0,False,False,Weak periodicity
+S01_sup_apx_r2,21,29,0.40646237,76.433121,0,False,True,Pass
+S01_sup_apx_r3,1,9,0.55840074,75,0,False,True,Pass
+S01_sup_apx_r3,6,14,0.35069906,75.471698,0,False,True,Pass
+S01_sup_apx_r3,11,19,0.35684248,69.364162,0,False,True,Pass
+S01_sup_apx_r3,16,24,0.25624135,85.106383,0,False,False,Weak periodicity
+S01_sup_apx_r3,21,29,0.28867694,83.916084,0,False,False,Weak periodicity
+S01_sup_pul_r1,1,9,0.58937328,80.536913,0,False,True,Pass
+S01_sup_pul_r1,6,14,0.42904518,78.431373,0,False,True,Pass
+S01_sup_pul_r1,11,19,0.74276396,79.470199,0,False,True,Pass
+S01_sup_pul_r1,16,24,0.43412815,82.758621,0,False,True,Pass
+S01_sup_pul_r1,21,29,0.83084335,81.081081,0,False,True,Pass
+S01_sup_pul_r2,1,9,0.48542682,75.949367,0,False,True,Pass
+S01_sup_pul_r2,6,14,0.3708929,75,0,False,True,Pass
+S01_sup_pul_r2,11,19,0.41310306,74.534161,0,False,True,Pass
+S01_sup_pul_r2,16,24,0.51829616,75,0,False,True,Pass
+S01_sup_pul_r2,21,29,0.31761093,71.856287,0,False,False,Weak periodicity
+S01_sup_pul_r3,1,9,0.27096261,68.181818,0,False,False,Weak periodicity
+S01_sup_pul_r3,6,14,0.2932089,71.856287,0,False,False,Weak periodicity
+S01_sup_pul_r3,11,19,0.3661538,72.727273,0,False,True,Pass
+S01_sup_pul_r3,16,24,0.48364361,75.471698,0,False,True,Pass
+S01_sup_pul_r3,21,29,0.5779933,77.419355,0,False,True,Pass
+S02_sit_apx_r1,1,9,0.74988547,86.956522,0,False,True,Pass
+S02_sit_apx_r1,6,14,0.46381976,85.106383,0,False,True,Pass
+S02_sit_apx_r1,11,19,0.68849732,79.470199,0,False,True,Pass
+S02_sit_apx_r1,16,24,0.50294065,85.714286,0,False,True,Pass
+S02_sit_apx_r1,21,29,0.739036,79.470199,0,False,True,Pass
+S02_sit_apx_r2,1,9,0.81667651,85.106383,0,False,True,Pass
+S02_sit_apx_r2,6,14,0.72223462,85.714286,0,False,True,Pass
+S02_sit_apx_r2,11,19,0.77631044,89.552239,0,False,True,Pass
+S02_sit_apx_r2,16,24,0.55854411,88.235294,0,False,True,Pass
+S02_sit_apx_r2,21,29,0.8177638,87.591241,0,False,True,Pass
+S02_sit_apx_r3,1,9,0.65160592,86.956522,0,False,True,Pass
+S02_sit_apx_r3,6,14,0.82222368,89.552239,0,False,True,Pass
+S02_sit_apx_r3,11,19,0.67960593,88.235294,0,False,True,Pass
+S02_sit_apx_r3,16,24,0.79055217,85.714286,0,False,True,Pass
+S02_sit_apx_r3,21,29,0.73438261,86.956522,0,False,True,Pass
+S02_sit_pul_r1,1,9,0.54868855,91.603053,0,False,True,Pass
+S02_sit_pul_r1,6,14,0.46699543,92.307692,0,False,True,Pass
+S02_sit_pul_r1,11,19,0.43643828,89.552239,0,False,True,Pass
+S02_sit_pul_r1,16,24,0.60546241,90.909091,0,False,True,Pass
+S02_sit_pul_r1,21,29,0.50494593,90.225564,0,False,True,Pass
+S02_sit_pul_r2,1,9,0.60513145,89.552239,0,False,True,Pass
+S02_sit_pul_r2,6,14,0.69681122,90.225564,0,False,True,Pass
+S02_sit_pul_r2,11,19,0.40499306,89.552239,0,False,True,Pass
+S02_sit_pul_r2,16,24,0.1796761,64.516129,0,False,False,Weak periodicity
+S02_sit_pul_r2,21,29,0.43220688,85.106383,0,False,True,Pass
+S02_sit_pul_r3,1,9,0.27160951,85.714286,0,False,False,Weak periodicity
+S02_sit_pul_r3,6,14,0.47852138,82.758621,0,False,True,Pass
+S02_sit_pul_r3,11,19,0.31870951,89.552239,0,False,False,Weak periodicity
+S02_sit_pul_r3,16,24,0.55296664,93.75,0,False,True,Pass
+S02_sit_pul_r3,21,29,0.75170194,97.560976,0,False,True,Pass
+S02_sup_apx_r1,1,9,0.25005304,83.916084,0,False,False,Weak periodicity
+S02_sup_apx_r1,6,14,0.31471604,83.916084,0,False,False,Weak periodicity
+S02_sup_apx_r1,11,19,0.23918118,84.507042,0,False,False,Weak periodicity
+S02_sup_apx_r1,16,24,0.28969168,80,0,False,False,Weak periodicity
+S02_sup_apx_r1,21,29,0.23606462,75.471698,0,False,False,Weak periodicity
+S02_sup_apx_r2,1,9,0.31170825,77.419355,0,False,False,Weak periodicity
+S02_sup_apx_r2,6,14,0.29148607,83.916084,0,False,False,Weak periodicity
+S02_sup_apx_r2,11,19,0.52987854,75.949367,0,False,True,Pass
+S02_sup_apx_r2,16,24,0.75765105,80,0,False,True,Pass
+S02_sup_apx_r2,21,29,0.57391359,76.433121,0,False,True,Pass
+S02_sup_apx_r3,1,9,0.64270363,72.727273,0,False,True,Pass
+S02_sup_apx_r3,6,14,0.18523913,80.536913,0,False,False,Weak periodicity
+S02_sup_apx_r3,11,19,0.35145811,81.632653,0,False,True,Pass
+S02_sup_apx_r3,16,24,0.31386552,85.714286,0,False,False,Weak periodicity
+S02_sup_apx_r3,21,29,0.21401426,85.714286,0,False,False,Weak periodicity
+S02_sup_pul_r1,1,9,0.60782823,73.619632,0,False,True,Pass
+S02_sup_pul_r1,6,14,0.70394673,75,0,False,True,Pass
+S02_sup_pul_r1,11,19,0.72457387,74.534161,0,False,True,Pass
+S02_sup_pul_r1,16,24,0.66859103,74.534161,0,False,True,Pass
+S02_sup_pul_r1,21,29,0.50379246,71.005917,0,False,True,Pass
+S02_sup_pul_r2,1,9,0.53062665,70.588235,0,False,True,Pass
+S02_sup_pul_r2,6,14,0.44171362,70.175439,0,False,True,Pass
+S02_sup_pul_r2,11,19,0.60609856,71.005917,0,False,True,Pass
+S02_sup_pul_r2,16,24,0.52677445,74.534161,0,False,True,Pass
+S02_sup_pul_r2,21,29,0.74201993,74.074074,0,False,True,Pass
+S02_sup_pul_r3,1,9,0.62109264,83.916084,0,False,False,Rate differs from selected cluster
+S02_sup_pul_r3,6,14,0.48677139,74.534161,0,False,True,Pass
+S02_sup_pul_r3,11,19,0.54831675,71.856287,0,False,True,Pass
+S02_sup_pul_r3,16,24,0.64573588,68.965517,0,False,True,Pass
+S02_sup_pul_r3,21,29,0.59985912,69.767442,0,False,True,Pass
+S03_sit_apx_r1,1,9,0.52944285,85.106383,0,False,True,Pass
+S03_sit_apx_r1,6,14,0.58031639,85.106383,0,False,True,Pass
+S03_sit_apx_r1,11,19,0.57437665,88.888889,0,False,True,Pass
+S03_sit_apx_r1,16,24,0.72520856,86.956522,0,False,True,Pass
+S03_sit_apx_r1,21,29,0.68228449,87.591241,0,False,True,Pass
+S03_sit_apx_r2,1,9,0.62002754,88.888889,0,False,True,Pass
+S03_sit_apx_r2,6,14,0.51268095,89.552239,0,False,True,Pass
+S03_sit_apx_r2,11,19,0.63377948,90.909091,0,False,True,Pass
+S03_sit_apx_r2,16,24,0.60961548,87.591241,0,False,True,Pass
+S03_sit_apx_r2,21,29,0.51162535,85.714286,0,False,True,Pass
+S03_sit_apx_r3,1,9,0.45480513,81.632653,0,False,True,Pass
+S03_sit_apx_r3,6,14,0.73688408,83.333333,0,False,True,Pass
+S03_sit_apx_r3,11,19,0.64528755,88.235294,0,False,True,Pass
+S03_sit_apx_r3,16,24,0.72322304,89.552239,0,False,True,Pass
+S03_sit_apx_r3,21,29,0.5207505,88.888889,0,False,True,Pass
+S03_sit_pul_r1,1,9,0.36737307,70.175439,0,False,True,Pass
+S03_sit_pul_r1,6,14,0.47099228,78.947368,0,False,True,Pass
+S03_sit_pul_r1,11,19,0.33658164,77.922078,0,False,False,Weak periodicity
+S03_sit_pul_r1,16,24,0.62768466,86.330935,0,False,True,Pass
+S03_sit_pul_r1,21,29,0.33546969,75.471698,0,False,False,Weak periodicity
+S03_sit_pul_r2,1,9,0.35164156,66.298343,0,False,True,Pass
+S03_sit_pul_r2,6,14,0.44384838,67.79661,0,False,True,Pass
+S03_sit_pul_r2,11,19,0.36192921,67.79661,0,False,True,Pass
+S03_sit_pul_r2,16,24,0.34786527,64.516129,0,False,False,Weak periodicity
+S03_sit_pul_r2,21,29,0.28823284,68.965517,0,False,False,Weak periodicity
+S03_sit_pul_r3,1,9,0.49537751,81.632653,0,False,True,Pass
+S03_sit_pul_r3,6,14,0.46335195,75,0,False,True,Pass
+S03_sit_pul_r3,11,19,0.48181904,76.923077,0,False,True,Pass
+S03_sit_pul_r3,16,24,0.50005046,81.081081,0,False,True,Pass
+S03_sit_pul_r3,21,29,0.5348129,81.081081,0,False,True,Pass
+S03_sup_apx_r1,1,9,0.52308281,82.191781,0,False,True,Pass
+S03_sup_apx_r1,6,14,0.56010289,82.758621,0,False,True,Pass
+S03_sup_apx_r1,11,19,0.49755017,85.106383,0,False,True,Pass
+S03_sup_apx_r1,16,24,0.35572593,83.916084,0,False,True,Pass
+S03_sup_apx_r1,21,29,0.42841453,81.632653,0,False,True,Pass
+S03_sup_apx_r2,1,9,0.4620282,82.758621,0,False,True,Pass
+S03_sup_apx_r2,6,14,0.37302988,82.191781,0,False,True,Pass
+S03_sup_apx_r2,11,19,0.26747599,80,0,False,False,Weak periodicity
+S03_sup_apx_r2,16,24,0.38609737,78.947368,0,False,True,Pass
+S03_sup_apx_r2,21,29,0.27388498,75,0,False,False,Weak periodicity
+S03_sup_apx_r3,1,9,0.29410691,75.949367,0,False,False,Weak periodicity
+S03_sup_apx_r3,6,14,0.35358413,75.949367,0,False,True,Pass
+S03_sup_apx_r3,11,19,0.42747384,76.923077,0,False,True,Pass
+S03_sup_apx_r3,16,24,0.39359939,80,0,False,True,Pass
+S03_sup_apx_r3,21,29,0.50073388,79.470199,0,False,True,Pass
+S03_sup_pul_r1,1,9,0.50069791,80,0,False,True,Pass
+S03_sup_pul_r1,6,14,0.56937771,81.632653,0,False,True,Pass
+S03_sup_pul_r1,11,19,0.44010968,82.191781,0,False,True,Pass
+S03_sup_pul_r1,16,24,0.6969821,81.632653,0,False,True,Pass
+S03_sup_pul_r1,21,29,0.58702301,82.191781,0,False,True,Pass
+S03_sup_pul_r2,1,9,0.67483406,82.758621,0,False,True,Pass
+S03_sup_pul_r2,6,14,0.56111339,85.106383,0,False,True,Pass
+S03_sup_pul_r2,11,19,0.71209476,86.330935,0,False,True,Pass
+S03_sup_pul_r2,16,24,0.62191691,84.507042,0,False,True,Pass
+S03_sup_pul_r2,21,29,0.63998419,83.916084,0,False,True,Pass
+S03_sup_pul_r3,1,9,0.74754221,86.330935,0,False,True,Pass
+S03_sup_pul_r3,6,14,0.35428495,82.191781,0,False,True,Pass
+S03_sup_pul_r3,11,19,0.57664125,77.419355,0,False,True,Pass
+S03_sup_pul_r3,16,24,0.58000564,84.507042,0,False,True,Pass
+S03_sup_pul_r3,21,29,0.49658453,85.106383,0,False,True,Pass
+S04_sit_apex_r1,1,9,0.66875405,71.428571,0,False,True,Pass
+S04_sit_apex_r1,6,14,0.53487011,71.428571,0,False,True,Pass
+S04_sit_apex_r1,11,19,0.25225968,77.922078,0,False,False,Weak periodicity
+S04_sit_apex_r1,16,24,0.40089356,74.534161,0,False,True,Pass
+S04_sit_apex_r1,21,29,0.31645033,77.922078,0,False,False,Weak periodicity
+S04_sit_apex_r2,1,9,0.58917651,78.431373,0,False,True,Pass
+S04_sit_apex_r2,6,14,0.40939209,81.081081,0,False,True,Pass
+S04_sit_apex_r2,11,19,0.34247375,73.170732,0,False,False,Weak periodicity
+S04_sit_apex_r2,16,24,0.2385411,88.888889,0,False,False,Weak periodicity
+S04_sit_apex_r2,21,29,0.31309082,69.364162,0,False,False,Weak periodicity
+S04_sit_apex_r3,1,9,0.47046618,74.534161,0,False,True,Pass
+S04_sit_apex_r3,6,14,0.35047746,74.074074,0,False,True,Pass
+S04_sit_apex_r3,11,19,0.49901137,76.923077,0,False,True,Pass
+S04_sit_apex_r3,16,24,0.44913204,84.507042,0,False,True,Pass
+S04_sit_apex_r3,21,29,0.5627091,83.916084,0,False,True,Pass
+S04_sit_pul_r1,1,9,0.38064843,85.714286,339,False,False,Near full scale
+S04_sit_pul_r1,6,14,0.41083217,69.767442,0,False,True,Pass
+S04_sit_pul_r1,11,19,0.37019502,69.767442,0,False,True,Pass
+S04_sit_pul_r1,16,24,0.30113697,64.516129,0,False,False,Weak periodicity
+S04_sit_pul_r1,21,29,0.2783347,67.41573,0,False,False,Weak periodicity
+S04_sit_pul_r2,1,9,0.26944083,65.217391,0,False,False,Weak periodicity
+S04_sit_pul_r2,6,14,0.35939671,65.57377,103,False,False,Near full scale
+S04_sit_pul_r2,11,19,0.1771063,65.217391,103,False,False,Near full scale
+S04_sit_pul_r2,16,24,0.28331661,69.364162,0,False,False,Weak periodicity
+S04_sit_pul_r2,21,29,0.19799032,63.157895,0,False,False,Weak periodicity
+S04_sit_pul_r3,1,9,0.39956894,70.588235,0,False,True,Pass
+S04_sit_pul_r3,6,14,0.42283148,68.965517,0,False,True,Pass
+S04_sit_pul_r3,11,19,0.19681995,68.965517,0,False,False,Weak periodicity
+S04_sit_pul_r3,16,24,0.41594146,64.516129,0,False,True,Pass
+S04_sit_pul_r3,21,29,0.29472487,65.217391,0,False,False,Weak periodicity
+S04_sup_apex_r1,1,9,0.32871414,77.419355,0,False,False,Weak periodicity
+S04_sup_apex_r1,6,14,0.26770135,67.79661,0,False,False,Weak periodicity
+S04_sup_apex_r1,11,19,0.40959871,67.79661,0,False,True,Pass
+S04_sup_apex_r1,16,24,0.4427395,75,0,False,True,Pass
+S04_sup_apex_r1,21,29,0.50515521,76.923077,0,False,True,Pass
+S04_sup_apex_r2,1,9,0.56262932,73.619632,0,False,True,Pass
+S04_sup_apex_r2,6,14,0.43302307,75.471698,0,False,True,Pass
+S04_sup_apex_r2,11,19,0.33232085,75.949367,0,False,False,Weak periodicity
+S04_sup_apex_r2,16,24,0.39144577,75.471698,0,False,True,Pass
+S04_sup_apex_r2,21,29,0.30845757,82.191781,0,False,False,Weak periodicity
+S04_sup_apex_r3,1,9,0.40188219,82.191781,0,False,True,Pass
+S04_sup_apex_r3,6,14,0.29458334,81.632653,0,False,False,Weak periodicity
+S04_sup_apex_r3,11,19,0.40465154,81.632653,0,False,True,Pass
+S04_sup_apex_r3,16,24,0.43803314,86.330935,0,False,True,Pass
+S04_sup_apex_r3,21,29,0.30286515,86.956522,0,False,False,Weak periodicity
+S04_sup_pul_r1,1,9,0.41366391,75.949367,0,False,True,Pass
+S04_sup_pul_r1,6,14,0.17014628,80,0,False,False,Weak periodicity
+S04_sup_pul_r1,11,19,0.15933316,65.57377,0,False,False,Weak periodicity
+S04_sup_pul_r1,16,24,0.28241218,63.829787,0,False,False,Weak periodicity
+S04_sup_pul_r1,21,29,0.1785784,76.433121,0,False,False,Weak periodicity
+S04_sup_pul_r2,1,9,0.1391328,73.170732,0,False,False,Weak periodicity
+S04_sup_pul_r2,6,14,0.33847859,64.864865,0,False,False,Weak periodicity
+S04_sup_pul_r2,11,19,0.25723518,64.864865,0,False,False,Weak periodicity
+S04_sup_pul_r2,16,24,0.42646616,65.934066,0,False,True,Pass
+S04_sup_pul_r2,21,29,0.24109113,63.157895,0,False,False,Weak periodicity
+S04_sup_pul_r3,1,9,0.41663413,66.298343,0,False,True,Pass
+S04_sup_pul_r3,6,14,0.4174576,65.217391,0,False,True,Pass
+S04_sup_pul_r3,11,19,0.37425074,65.57377,0,False,True,Pass
+S04_sup_pul_r3,16,24,0.24018582,64.864865,0,False,False,Weak periodicity
+S04_sup_pul_r3,21,29,0.44135715,64.516129,0,False,True,Pass

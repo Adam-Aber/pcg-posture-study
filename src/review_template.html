@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project 4 PCG recording review</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c2f40; --muted: #455a69; --line: #d3dee0;
+      --accent: #13675d; --paper: #fff; --background: #f3f6f5;
+      font: 16px/1.53 system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--background); }
+    main { max-width: 76rem; margin: auto; padding: 2rem clamp(1rem, 3.5vw, 3rem) 4rem; }
+    h1 { font-size: clamp(2rem, 4vw, 3.25rem); letter-spacing: -.042em; line-height: 1.08; margin: 0 0 .6rem; }
+    h2 { font-size: 1.55rem; letter-spacing: -.025em; margin: 0 0 .65rem; }
+    h3 { font-size: 1.12rem; margin: 1rem 0 .4rem; }
+    p { margin: .4rem 0 .8rem; }
+    a { color: var(--accent); text-underline-offset: .15em; }
+    .lede { color: var(--muted); font-size: 1.07rem; max-width: 75ch; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.2rem, 1fr)); gap: .75rem; margin: 1.25rem 0 1.5rem; }
+    .stat { border: 1px solid var(--line); background: var(--paper); padding: .8rem 1rem; border-radius: .55rem; }
+    .stat strong { display: block; font-size: 1.7rem; line-height: 1.2; margin-bottom: .15rem; }
+    section { border: 1px solid var(--line); border-radius: .55rem; background: var(--paper); margin-top: 1.25rem; padding: clamp(.85rem, 3vw, 1.55rem); }
+    figure { margin: .5rem 0 .85rem; }
+    img { display: block; width: 100%; height: auto; }
+    figcaption, .note { color: var(--muted); font-size: .9rem; }
+    .links, .controls, .detail-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; }
+    .controls { align-items: end; margin: 1rem 0 .75rem; }
+    .controls label { font-size: .9rem; display: grid; gap: .22rem; font-weight: 650; }
+    select, button { font: inherit; color: var(--ink); background: white; border: 1px solid #87999d; border-radius: .3rem; padding: .37rem .55rem; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; opacity: .52; }
+    select:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid #197e72; outline-offset: 3px; }
+    .detail-heading { margin-top: .6rem; }
+    .detail-heading h3 { margin: 0; }
+    .badge { padding: .12rem .5rem; border-radius: .25rem; font-size: .84rem; font-weight: 650; }
+    .good { color: #15574e; background: #d8efe8; }
+    .some { color: #764310; background: #faeace; }
+    .weak { color: #852d42; background: #f6dce3; }
+    .notice { border-left: .2rem solid #a43d51; padding: .3rem .65rem; color: #852d42; background: #fbf0f3; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+    th, td { padding: .42rem .65rem; text-align: left; border-bottom: 1px solid #e4eced; white-space: nowrap; }
+    th { color: var(--muted); }
+    summary { cursor: pointer; font-weight: 650; padding: .25rem 0; }
+    audio { height: 2.45rem; max-width: 100%; }
+    code { background: #edf2f2; padding: .04rem .22rem; border-radius: .2rem; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #edf2f2; padding: .75rem; }
+    pre code { padding: 0; }
+    .methods { max-width: 86ch; }
+    @media (max-width: 620px) {
+      main { padding-top: 1.3rem; }
+      #recording { max-width: 100%; }
+      .plot-scroll { overflow-x: auto; }
+      .plot-scroll img { min-width: 630px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Project 4 PCG recording review</h1>
+    <p class="lede">Signal quality across sitting and supine postures at the apex and pulmonic sites.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <section aria-labelledby="quality-title">
+    <h2 id="quality-title">Dataset quality</h2>
+    <p id="verdict"></p>
+    <p id="dataset-facts"></p>
+    <figure>
+      <div class="plot-scroll"><img src="quality-overview.png" alt="Participant by condition grid of window screening counts, with asterisks on recordings near full scale"></div>
+      <figcaption>Strong candidate starts at four passing windows. Select windows means two or three passed in this dataset. One or zero prompts manual review. Windows overlap.</figcaption>
+    </figure>
+    <p id="clipping"></p>
+    <div class="links">
+      <a href="recordings.csv" download>Recording metrics CSV</a>
+      <a href="windows.csv" download>Window metrics CSV</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="recordings-title">
+    <h2 id="recordings-title">Inspect a recording</h2>
+    <div class="controls">
+      <label>Screening result
+        <select id="quality-filter">
+          <option value="">All recordings</option>
+          <option>Strong candidate</option>
+          <option>Select windows</option>
+          <option>Review first</option>
+        </select>
+      </label>
+      <label>Recording <select id="recording"></select></label>
+      <button id="previous" type="button" aria-label="Previous recording">Previous</button>
+      <button id="next" type="button" aria-label="Next recording">Next</button>
+    </div>
+    <div id="recording-detail">
+      <div class="detail-heading"><h3 id="filename"></h3><span id="badge" class="badge"></span></div>
+      <p class="note" id="metrics" aria-live="polite"></p>
+      <p id="rail-warning" class="notice" hidden></p>
+      <div class="links">
+        <audio id="audio" controls preload="none" aria-label="Filtered recording playback"></audio>
+        <a id="wav" download>Download filtered WAV</a>
+        <a id="chart">Open chart at full size</a>
+      </div>
+      <figure>
+        <div class="plot-scroll"><img id="panels" alt="Raw and filtered waveforms, detail, spectrum and spectrogram for the selected recording"></div>
+        <figcaption id="detail-caption"></figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table aria-label="Screening metrics by time window">
+          <thead><tr><th>Window (s)</th><th>Periodicity</th><th>Candidate bpm</th><th>Result</th></tr></thead>
+          <tbody id="window-rows"></tbody>
+        </table>
+      </div>
+    </div>
+    <p id="empty" hidden>No recordings match this result.</p>
+  </section>
+
+  <section aria-labelledby="conditions-title">
+    <h2 id="conditions-title">Posture and placement examples</h2>
+    <figure>
+      <div class="plot-scroll"><img loading="lazy" src="condition-waveforms.png" alt="Four filtered heart-sound examples from the same participant across the four conditions"></div>
+      <figcaption>Five-second excerpts from the best-screened repeat in each condition for the same participant. Each panel has its own vertical scale.</figcaption>
+    </figure>
+    <details>
+      <summary>Compare spectral shapes</summary>
+      <figure>
+        <div class="plot-scroll"><img loading="lazy" src="condition-spectra.png" alt="Median power spectra for each posture and placement with the 25–400 Hertz band shaded"></div>
+        <figcaption>Recording-level raw spectra referenced to each recording's total 25–400 Hz power, then summarized by the median at each frequency. The shape reflects the sensor, contact, artifacts and physiology.</figcaption>
+      </figure>
+    </details>
+  </section>
+
+  <section aria-labelledby="methods-title">
+    <h2 id="methods-title">Methods and limits</h2>
+    <div class="methods">
+      <h3>Preprocessing</h3>
+      <p>Keep one channel for each sample-identical stereo pair. Convert signed 16-bit integers to fractions of full scale and resample to 4,000 Hz with polyphase anti-aliasing. Build an eighth-order band-pass from a fourth-order Butterworth prototype with nominal cutoffs of 25 and 400 Hz. Apply it forwards and backwards for zero phase shift. Export full-length mono PCM16 WAVs without per-file gain changes. Raw and filtered waveforms use the same units. The WAVs include flagged parts so the timing matches the originals.</p>
+      <h3>Screening</h3>
+      <p>Start at 1 s, take 8 s windows every 5 s, and leave at least 1 s at the end. Calculate the 40 ms RMS envelope and use its maximum normalized autocorrelation at a local peak between 0.40 and 1.40 s. Exclude windows with an autocorrelation below 0.35, samples at or above ±32,760 within a 150 ms margin, or an envelope peak exceeding five times that recording's 95th-percentile envelope. Retain the largest cluster within ±12% of one of the eligible candidate rates. These exploratory thresholds prioritize windows for review. A periodic artifact or a repeated single sound can still pass.</p>
+      <p id="sensitivity"></p>
+      <p>Calculate below-25 Hz AC power from the detrended raw Welch spectrum. Low-frequency power can include both movement and cardiac content. The spectral centroid and 100–200 Hz power share in the CSV come from the strongest passing window's raw spectrum within 25–400 Hz. Candidate bpm gives a periodicity estimate when two or more windows agree.</p>
+      <h3>What the files support</h3>
+      <p>Use visible recurring patterns to shortlist recordings and windows for manual S1/S2 labeling. The folder lacks a separate silence reference, synchronized ECG, and verified S1/S2 labels, so the screening results cannot establish true SNR or segmentation accuracy. Amplitude reflects the handmade sensor, its gain, and contact. Review flagged intervals before measuring amplitudes.</p>
+      <p>The study guide plans 10 participants and 60 s per repeat. This delivery contains four participants and approximately half-length repeats. The session notes list blocked site orders for S01 and S02 that differ from the guide's alternating order. Confirm the actual order and settling periods before interpreting posture or placement effects. The three repeats within a condition belong to the same participant.</p>
+      <h3>Reproduce the analysis</h3>
+      <p>Run the analysis from the repository root using the dependencies in <code>requirements.txt</code>.</p>
+      <pre><code>python -m pip install -r requirements.txt
+python src/analyze_pcg.py data/raw results
+python src/make_key_figures.py data/raw results</code></pre>
+      <p>Method references include <a href="https://doi.org/10.1038/s41598-023-41102-8">Jaros et al. (2023)</a> on PCG acquisition and heart-sound detection, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7929673/">Tang et al. (2021)</a> on quality measures, and the <a href="https://physionet.org/content/hss/1.0/">Springer segmentation package</a> for subsequent S1/S2 analysis.</p>
+    </div>
+  </section>
+</main>
+<script id="data" type="application/json">__RECORDING_DATA__</script>
+<script>
+  const data = JSON.parse(document.getElementById('data').textContent);
+  const rows = data.recordings;
+  const byId = id => document.getElementById(id);
+  const qualityClasses = {'Strong candidate': 'good', 'Select windows': 'some', 'Review first': 'weak'};
+  const counts = Object.fromEntries(Object.keys(qualityClasses).map(q => [q, rows.filter(r => r.quality === q).length]));
+  const picked = byId('recording');
+  const filter = byId('quality-filter');
+  const flagged = rows.filter(r => r.near_rail_samples > 0);
+  const tested = rows.reduce((total, r) => total + r.windows_tested, 0);
+  const passed = rows.reduce((total, r) => total + r.windows_pass, 0);
+  const participants = new Set(rows.map(r => r.participant)).size;
+  const durations = rows.map(r => r.duration_s).sort((a, b) => a - b);
+  const med = sorted => (sorted[Math.floor((sorted.length - 1) / 2)] + sorted[Math.ceil((sorted.length - 1) / 2)]) / 2;
+  const lowPower = rows.map(r => r.raw_ac_power_below_25_hz_pct).filter(v => v !== null).sort((a, b) => a - b);
+  const formatRange = (a, b) => a.toFixed(2) + '–' + b.toFixed(2);
+  const fmt = (n, digits) => n === null ? '—' : n.toFixed(digits);
+
+  for (const [label, value] of [['Recordings', rows.length], ['Participants', participants], ...Object.entries(counts)]) {
+    const box = document.createElement('div');
+    box.className = 'stat';
+    const number = document.createElement('strong');
+    number.textContent = value;
+    box.append(number, label);
+    byId('stats').append(box);
+  }
+  byId('verdict').textContent = counts['Strong candidate'] + ' recordings are strong candidates for manual beat labeling, and ' +
+    counts['Select windows'] + ' have shorter sections worth reviewing. Start with the strongest examples and check the flagged intervals before aggregating features.';
+  byId('dataset-facts').textContent = formatRange(durations[0], durations.at(-1)) + ' s per file. ' +
+    passed + ' of ' + tested + ' windows passed. Median raw AC power below 25 Hz was ' + fmt(med(lowPower), 1) + '%.';
+  byId('clipping').textContent = flagged.length ? 'Digital saturation candidates: ' + flagged.map(r =>
+    r.recording + ' (' + formatRange(r.first_near_rail_s, r.last_near_rail_s) + ' s)').join(', ') + '.' :
+    'The raw recordings stayed below the near-full-scale threshold.';
+  const sumField = field => rows.reduce((total, r) => total + r[field], 0);
+  byId('sensitivity').textContent = 'Repeating this screen with 15, 25 and 35 Hz lower cutoffs yielded ' +
+    [sumField('windows_pass_15_hz'), passed, sumField('windows_pass_35_hz')].join(', ') +
+    ' passing windows, respectively. All versions use 400 Hz as the upper cutoff.';
+
+  function showRecording() {
+    const r = rows.find(row => row.recording === picked.value);
+    byId('recording-detail').hidden = !r;
+    byId('empty').hidden = Boolean(r);
+    byId('previous').disabled = picked.selectedIndex <= 0;
+    byId('next').disabled = picked.selectedIndex < 0 || picked.selectedIndex >= picked.options.length - 1;
+    if (!r) {
+      byId('audio').pause();
+      return;
+    }
+    byId('filename').textContent = r.recording;
+    byId('badge').className = 'badge ' + qualityClasses[r.quality];
+    byId('badge').textContent = r.quality;
+    byId('metrics').textContent = r.posture + ' · ' + r.placement + ' · ' +
+      fmt(r.duration_s, 2) + ' s · ' + r.windows_pass + '/' + r.windows_tested + ' windows passed · ' +
+      fmt(r.candidate_bpm, 1) + ' candidate bpm';
+    byId('rail-warning').hidden = r.near_rail_samples === 0;
+    if (r.near_rail_samples) {
+      byId('rail-warning').textContent = r.near_rail_samples + ' samples near full scale at ' +
+        formatRange(r.first_near_rail_s, r.last_near_rail_s) + ' s. Red marks show their positions.';
+    }
+    byId('wav').href = r.filtered_wav;
+    byId('audio').src = r.filtered_wav;
+    byId('chart').href = r.waveform;
+    byId('panels').src = r.waveform;
+    byId('detail-caption').textContent = 'Detail shows ' + formatRange(r.detail_start_s, r.detail_stop_s) +
+      ' s. Waveform panels have independent vertical scales. The orange curve shows RMS amplitude.';
+    const body = byId('window-rows');
+    body.replaceChildren();
+    for (const w of data.windows[r.recording]) {
+      const row = body.insertRow();
+      const values = [w.start_s + '–' + w.stop_s, fmt(w.acf, 2), fmt(w.candidate_bpm, 1), w.screen_reason];
+      for (const value of values) row.insertCell().textContent = value;
+    }
+  }
+
+  function updateOptions(preferred = picked.value) {
+    const visible = rows.filter(row => !filter.value || filter.value === row.quality);
+    picked.replaceChildren();
+    for (const r of visible) picked.add(new Option(r.recording, r.recording));
+    if (visible.some(r => r.recording === preferred)) picked.value = preferred;
+    showRecording();
+  }
+  filter.addEventListener('change', () => updateOptions());
+  picked.addEventListener('change', showRecording);
+  byId('previous').addEventListener('click', () => { picked.selectedIndex -= 1; showRecording(); });
+  byId('next').addEventListener('click', () => { picked.selectedIndex += 1; showRecording(); });
+  const first = rows.find(r => r.recording === 'S02_sit_apx_r2') ?? rows[0];
+  updateOptions(first.recording);
+</script>
+</body>
+</html>
