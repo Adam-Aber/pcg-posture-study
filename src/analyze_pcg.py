@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Screen Project 4 PCM WAV recordings and create an offline review.
 
-Dependencies: numpy, scipy, matplotlib. See the report for the screening
-rules and references. No validated heart-sound segmenter is used.
+Method, data, and software citations: docs/methods-and-citations.md.
+See the report for the screening rules. No validated heart-sound segmenter
+is used.
 """
 
 import argparse
@@ -30,6 +31,8 @@ HOP_SECONDS = 5
 AC_THRESHOLD = 0.35
 RATE_TOLERANCE = 0.12
 RAIL = 32760
+# Band limits follow Springer's PhysioNet preprocessing example:
+# https://github.com/davidspringer/Springer-Segmentation-Code/blob/853cb535247dbea013798683ac343d9526aed973/getSpringerPCGFeatures.m#L55-L57
 BASELINE = 25
 CUTOFFS = (15, BASELINE, 35)
 UPPER = 400
@@ -57,6 +60,9 @@ plt.rcParams.update({
 
 def bandpass(samples, cutoff):
     """Apply a zero-phase Butterworth filter to a 4 kHz PCG trace."""
+    # SciPy's band-pass design and forward–backward SOS filtering:
+    # https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.butter.html
+    # https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.sosfiltfilt.html
     sos = signal.butter(4, (cutoff, UPPER), "bandpass", fs=FS, output="sos")
     return signal.sosfiltfilt(sos, samples)
 
@@ -69,6 +75,8 @@ def rms_envelope(samples):
 
 def periodicity(envelope):
     """Return normalized autocorrelation and candidate bpm for a cardiac-scale lag."""
+    # Tang et al. (2021), https://doi.org/10.1155/2021/7565398, motivates
+    # normalized envelope autocorrelation. The lag limits are project settings.
     centered = envelope - np.mean(envelope)
     ac = signal.correlate(centered, centered, method="fft")[len(centered) - 1:]
     if ac[0] <= 0:
@@ -240,6 +248,7 @@ def analyze(path, out):
         raise ValueError(f"{path.name}: at least 3 s is needed for plotting.")
     rail_times = np.flatnonzero((mono >= RAIL) | (mono <= -RAIL)) / input_hz
     divisor = gcd(FS, input_hz)
+    # Polyphase antialias filtering: https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.resample_poly.html
     resampled = signal.resample_poly(raw, FS // divisor, input_hz // divisor)
     starts = list(range(1, int(duration - 1 - WINDOW_SECONDS) + 1, HOP_SECONDS))
     filtered = bandpass(resampled, BASELINE)
@@ -261,6 +270,7 @@ def analyze(path, out):
 
     # Describe the 25–400 Hz raw-source spectrum in a single passed window per
     # recording to avoid counting the overlapping windows as independent data.
+    # Welch (1967): https://doi.org/10.1109/TAU.1967.1161901
     best = max(good, key=lambda w: w["acf"], default=None)
     selected_rms = centroid = None
     band_shares = dict.fromkeys(POWER_BANDS)

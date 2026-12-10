@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Recreate the recording-quality grid and the two waveform illustrations.
 
+Data and software citations: docs/methods-and-citations.md.
+
 Install the requirements, then run these commands from the repository root:
 
   python src/analyze_pcg.py data/raw results

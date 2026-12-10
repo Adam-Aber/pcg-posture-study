@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Summarize the 2 × 2 pilot using the participant as the unit of analysis.
 
+Data, descriptive statistics, and software citations: docs/methods-and-citations.md.
+
 Run after analyze_pcg.py: python src/compare_conditions.py results
 The inputs are recording-level RMS and spectral features. Beat annotations
 would be required for a separate S1/S2 amplitude-ratio analysis.

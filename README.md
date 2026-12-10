@@ -2,6 +2,24 @@
 
 BSP Project 4 explores phonocardiography (PCG), the recording of heart sounds. Six participants were recorded **supine and sitting** at the **pulmonic site and apex**. This repository contains the original WAVs, filtered signals, quality checks, and descriptive measurements of frequency content and repeat-to-repeat variation.
 
+## Which condition gave the clearest recordings?
+
+**Sitting at the apex gave the most consistently usable recordings in this pilot.** It had the highest fraction of passing windows, **72 of 90 (80.0%)**, and all **18 recordings** had at least two passes. **Supine at the apex had the weakest periodicity**, with **56 of 90 windows passing (62.2%)** and **34 windows failing the periodicity threshold**, compared with 14 at the sitting apex.
+
+![Window quality, eligible recordings, and strong recordings in all four conditions](results/key-figures/09-quality-by-condition.png)
+
+The apex led at the sitting posture, and the pulmonic site led at the supine posture. Supine at the pulmonic site had the most strong recordings (**13 of 18**, compared with 12 at the sitting apex). Sitting at the pulmonic site had the highest median filtered RMS across participants. The window counts include overlapping intervals. At a 35 Hz lower cutoff, sitting at the apex and supine at the pulmonic site tied for the most passing windows. These rankings describe signal usability under this screen for the six participants and this recording setup. [Condition quality and cutoff counts](results/condition_quality.csv) · [Paired amplitude comparisons](results/key-figures/04-posture-contrasts.png)
+
+## Annotated signal and filter choice
+
+![Filtered PCG waveform with tentative S1 and S2 peaks, RMS envelope, and cycle interval](results/key-figures/07-annotated-pcg.png)
+
+The markers show two recurring sound pairs in a real recording. Short and long gaps support tentative S1/S2 labels. The analysis used envelope periodicity to score windows and had no synchronized ECG for verifying these labels. [Springer et al. (2016)](https://doi.org/10.1109/TBME.2015.2475278)
+
+![Raw and filtered spectra on the same recorded interval with the 25 and 400 Hz cutoffs marked](results/key-figures/08-filter-band.png)
+
+The **25–400 Hz** range follows a published preprocessing example from Springer's PhysioNet code. The darker shading marks 25–100 Hz, which held most of the measured within-band power. The 15, 25 and 35 Hz lower cutoffs yielded 256, 254 and 233 passing windows, respectively, with the upper cutoff held at 400 Hz. [Springer's filter source](https://github.com/davidspringer/Springer-Segmentation-Code/blob/853cb535247dbea013798683ac343d9526aed973/getSpringerPCGFeatures.m#L55-L57) · [Report methods and citations](docs/methods-and-citations.md)
+
 ## What the pilot shows
 
 - **254 of 360 windows** passed screening. **38 recordings** had four or five passing windows, **27** had two or three, and **7** had zero or one. Weak periodicity accounted for 98 of the 106 rejected windows.
@@ -36,6 +54,7 @@ The original WAVs are 48 kHz, 16-bit PCM with two sample-identical channels. The
 | [`results/key-figures/`](results/key-figures/) | Quality, waveform examples, frequency content, repeat variation, and posture contrasts |
 | [`results/recordings.csv`](results/recordings.csv) | File details, artifact counts, screening results, and exploratory spectral measurements |
 | [`results/windows.csv`](results/windows.csv) | Timing, periodicity, and screening decisions for 360 overlapping windows |
+| [`results/condition_quality.csv`](results/condition_quality.csv) | Window passes and recording eligibility by posture and placement, plus cutoff sensitivity |
 | [`results/frequency_summary.csv`](results/frequency_summary.csv) | Distribution of 25–400 Hz power across sub-bands |
 | [`results/repeatability.csv`](results/repeatability.csv) | Eligible-repeat counts, feature medians, and ranges by participant and condition |
 | [`results/participant_conditions.csv`](results/participant_conditions.csv) | Eligible-repeat counts and median features for each participant and condition |
@@ -43,6 +62,7 @@ The original WAVs are 48 kHz, 16-bit PCM with two sample-identical channels. The
 | [`results/contrast_summary.csv`](results/contrast_summary.csv) | Median, observed range, and sign counts for each contrast |
 | [`results/index.html`](results/index.html) | Offline viewer with recording selection, waveforms, and audio playback. Open the local file after cloning. |
 | [`src/`](src/) | Processing, figure and comparison scripts, plus the HTML viewer template |
+| [`docs/methods-and-citations.md`](docs/methods-and-citations.md) | Report-ready methods, published references, and software credits |
 
 ## Processing and quality screening
 
@@ -75,13 +95,9 @@ python src/analyze_pcg.py data/raw results
 python src/make_key_figures.py data/raw results
 python src/describe_recordings.py results
 python src/compare_conditions.py results
+python src/make_report_figures.py data/raw results
 ```
 
 Open `results/index.html` in a browser to select a recording and inspect its waveform and window scores. The processing script accepts source names matching the convention above. Use `--min-passing-windows` on the comparison script to check another eligibility threshold. The comparison script replaces its output files in the analysis folder, so copy `recordings.csv` to a separate analysis folder to preserve the primary results when comparing thresholds.
 
-## Method references
-
-- Multi-site PCG acquisition and cycle detection. [Jaros et al. (2023)](https://doi.org/10.1038/s41598-023-41102-8)
-- Acoustic periodicity as a quality feature. [Tang et al. (2021)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7929673/)
-
-Study documents are the *BSP Projects 2026* course brief for Project 4 and the *PCG Posture Study Recording Sequences and Sensor Placement Guide*.
+The [methods and citations](docs/methods-and-citations.md) link each processing step to its source and identify the settings chosen for this project. The annotation, spectrum and condition-ranking graphics are widescreen PNGs for use in PowerPoint.

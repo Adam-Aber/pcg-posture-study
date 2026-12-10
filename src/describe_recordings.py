@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Describe measured frequency content and repeat-to-repeat variation.
 
+Data, Welch's spectral method, and software citations: docs/methods-and-citations.md.
+
 Run after analyze_pcg.py: python src/describe_recordings.py results
 The recording is the unit for spectral summaries. A participant in a single
 posture and placement is the unit for repeat spread. These are descriptive
