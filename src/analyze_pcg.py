@@ -55,16 +55,19 @@ plt.rcParams.update({
 
 
 def bandpass(samples, cutoff):
+    """Apply a zero-phase Butterworth filter to a 4 kHz PCG trace."""
     sos = signal.butter(4, (cutoff, UPPER), "bandpass", fs=FS, output="sos")
     return signal.sosfiltfilt(sos, samples)
 
 
 def rms_envelope(samples):
+    """Estimate local amplitude using a centered 40 ms RMS window."""
     squares = ndimage.uniform_filter1d(samples ** 2, size=int(0.040 * FS))
     return np.sqrt(np.maximum(squares, 0))
 
 
 def periodicity(envelope):
+    """Return normalized autocorrelation and candidate bpm for a cardiac-scale lag."""
     centered = envelope - np.mean(envelope)
     ac = signal.correlate(centered, centered, method="fft")[len(centered) - 1:]
     if ac[0] <= 0:
@@ -78,6 +81,11 @@ def periodicity(envelope):
 
 
 def score_windows(filtered, starts, rail_times):
+    """Screen the supplied 8 s windows and retain a consistent rate cluster.
+
+    The windows overlap. A passing window establishes periodicity and avoids
+    the screened artifacts, but it does not identify individual heart sounds.
+    """
     envelope = rms_envelope(filtered)
     transient_limit = 5 * np.quantile(envelope, 0.95)
     windows = []
@@ -215,6 +223,7 @@ def recording_figure(row, raw, filtered, env, windows, rail_times, spec, path):
 
 
 def analyze(path, out):
+    """Filter one source WAV, score its windows and write its audio and plot."""
     match = FILENAME.fullmatch(path.stem)
     sid, posture_code, site_code, repetition = match.groups()
     input_hz, pcm = wavfile.read(path, mmap=True)
@@ -252,9 +261,12 @@ def analyze(path, out):
     # Describe the 25–400 Hz raw-source spectrum in a single passed window per
     # recording to avoid counting the overlapping windows as independent data.
     best = max(good, key=lambda w: w["acf"], default=None)
-    centroid = high_pct = None
+    selected_rms = centroid = high_pct = None
     if best:
-        block = raw[best["start_s"] * input_hz:best["stop_s"] * input_hz]
+        start, stop = best["start_s"], best["stop_s"]
+        # Compare amplitude and spectral content on the same inspected interval.
+        selected_rms = float(np.sqrt(np.mean(filtered[start * FS:stop * FS] ** 2)))
+        block = raw[start * input_hz:stop * input_hz]
         f_best, p_best = signal.welch(block, input_hz, nperseg=input_hz)
         band = (f_best >= BASELINE) & (f_best <= UPPER)
         band_power = np.sum(p_best[band])
@@ -283,6 +295,7 @@ def analyze(path, out):
         "selected_stop_s": best["stop_s"] if best else None,
         "selected_spectral_centroid_hz": centroid, "selected_100_to_200_hz_pct": high_pct,
         "waveform": f"figures/{path.stem}.png", "filtered_wav": f"filtered/{path.stem}.wav",
+        "selected_filtered_rms_fs": selected_rms,
     }
     # Preserve the input's amplitude scale, without per-file gain changes.
     output_pcm = np.rint(filtered * 32768)
@@ -390,11 +403,12 @@ def figure_conditions(rows, details, out):
     plt.close(fig)
 
 
-def write_csv(path, rows):
-    if not rows:
+def write_csv(path, rows, columns=None):
+    """Write numeric results without exporting Python's spelling for missing values."""
+    if not rows and columns is None:
         return
     with path.open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=rows[0].keys())
+        writer = csv.DictWriter(file, fieldnames=columns if columns is not None else rows[0].keys())
         writer.writeheader()
         for row in rows:
             writer.writerow({key: format(val, ".8g") if isinstance(val, float) else val

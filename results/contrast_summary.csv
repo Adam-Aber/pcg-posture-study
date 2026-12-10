@@ -1,0 +1,9 @@
+metric,contrast,minimum_passing_windows,participants_available,participants_complete,median_difference,min_difference,max_difference,positive,negative,zero
+filtered_rms_dbfs,pulmonic_posture,2,6,6,2.3502679,-3.5711925,4.9190326,5,1,0
+filtered_rms_dbfs,apex_posture,2,6,6,-0.037393411,-2.9001518,4.9600002,3,3,0
+filtered_rms_dbfs,mean_posture,2,6,6,1.4885807,-3.2356721,3.4991171,5,1,0
+filtered_rms_dbfs,posture_by_placement,2,6,6,-0.89221998,-6.8906898,2.9217662,3,3,0
+power_100_to_200_hz_pct,pulmonic_posture,2,6,6,-0.00844362,-0.28049302,0.14525421,3,3,0
+power_100_to_200_hz_pct,apex_posture,2,6,6,-0.1266872,-0.60051307,0.75501866,2,4,0
+power_100_to_200_hz_pct,mean_posture,2,6,6,-0.099554479,-0.33792456,0.33976132,3,3,0
+power_100_to_200_hz_pct,posture_by_placement,2,6,6,-0.054265442,-0.63780305,0.83051469,3,3,0

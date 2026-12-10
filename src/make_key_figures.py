@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recreate the three summary figures for the Project 4 Data-2 batch.
+"""Recreate the recording-quality grid and the two waveform illustrations.
 
 Install the requirements, then run these commands from the repository root:
 
@@ -31,12 +31,13 @@ CONDITIONS = [
     ("Supine", "Pulmonic"), ("Supine", "Apex"),
     ("Sitting", "Pulmonic"), ("Sitting", "Apex"),
 ]
-RATINGS = ["Review first", "Select windows", "Strong candidate"]
-COLORS = ["#f4dce4", "#fae8c1", "#cce9df"]
+RATINGS = ["Missing", "Review first", "Select windows", "Strong candidate"]
+COLORS = ["#edf0f2", "#f4dce4", "#fae8c1", "#cce9df"]
 RATING_LABELS = {
     "Strong candidate": "Strong",
     "Select windows": "Use selected windows",
     "Review first": "Review first",
+    "Missing": "Missing",
 }
 
 
@@ -46,9 +47,13 @@ def save(fig, path):
 
 
 def plot_quality(rows, output):
-    participants = ["S01", "S02", "S03", "S04"]
-    matrix = np.zeros((4, 12))
-    fig, ax = plt.subplots(figsize=(10.2, 4.2))
+    """Draw one cell per planned repeat and retain unrecorded cells as missing."""
+    participants = sorted({row["participant"] for row in rows.values()})
+    repeats = max(3, max(int(row["repeat"]) for row in rows.values()))
+    columns = len(CONDITIONS) * repeats
+    matrix = np.zeros((len(participants), columns), dtype=int)
+    badges = {}
+    fig, ax = plt.subplots(figsize=(10.2, max(4.2, 2.2 + 0.5 * len(participants))))
     fig.subplots_adjust(left=0.095, right=0.985, top=0.70, bottom=0.26)
     fig.text(0.095, 0.92, "Recording quality", fontweight="bold", fontsize=21)
     fig.text(0.095, 0.835, "Passing 8-second windows per recording",
@@ -57,34 +62,40 @@ def plot_quality(rows, output):
     for row in rows.values():
         i = participants.index(row["participant"])
         condition = (row["posture"], row["placement"])
-        j = CONDITIONS.index(condition) * 3 + int(row["repeat"]) - 1
+        j = CONDITIONS.index(condition) * repeats + int(row["repeat"]) - 1
         matrix[i, j] = RATINGS.index(row["quality"])
         mark = "*" if int(row["near_rail_samples"]) else ""
-        ax.text(j, i, f'{row["windows_pass"]}/{row["windows_tested"]}{mark}',
+        badges[i, j] = f'{row["windows_pass"]}/{row["windows_tested"]}{mark}'
+    for i, j in np.ndindex(matrix.shape):
+        ax.text(j, i, badges.get((i, j), "—"),
                 ha="center", va="center", color=INK, fontsize=12, weight="bold")
 
-    ax.imshow(matrix, aspect="auto", cmap=ListedColormap(COLORS), vmin=0, vmax=2)
+    ax.imshow(matrix, aspect="auto", cmap=ListedColormap(COLORS), vmin=0, vmax=len(RATINGS) - 1)
     ax.grid(False)
     for spine in ax.spines.values():
         spine.set_visible(False)
-    for j in range(1, 12):
-        ax.axvline(j - 0.5, color="white", lw=2.2 if j % 3 == 0 else 0.7)
-    for i in range(1, 4):
+    for j in range(1, columns):
+        ax.axvline(j - 0.5, color="white", lw=2.2 if j % repeats == 0 else 0.7)
+    for i in range(1, len(participants)):
         ax.axhline(i - 0.5, color="white", lw=1.1)
 
-    ax.set_xticks(range(12), ["R1", "R2", "R3"] * 4)
-    ax.set_yticks(range(4), participants)
+    ax.set_xticks(range(columns), [f"R{i + 1}" for i in range(repeats)] * len(CONDITIONS))
+    ax.set_yticks(range(len(participants)), participants)
     ax.tick_params(length=0, pad=6)
     for i, (posture, site) in enumerate(CONDITIONS):
-        ax.text(i * 3 + 1, 1.055, f"{posture} · {site}",
+        ax.text(i * repeats + (repeats - 1) / 2, 1.055, f"{posture} · {site}",
                 transform=ax.get_xaxis_transform(), ha="center", va="bottom",
                 weight="bold", fontsize=11)
 
     counts = Counter(row["quality"] for row in rows.values())
+    counts["Missing"] = int(np.count_nonzero(matrix == 0))
+    legend_ratings = list(reversed(RATINGS[1:]))
+    if counts["Missing"]:
+        legend_ratings.append("Missing")
     fig.legend(
-        [Patch(facecolor=COLORS[RATINGS.index(label)]) for label in reversed(RATINGS)],
-        [f"{counts[label]} {RATING_LABELS[label]}" for label in reversed(RATINGS)],
-        loc="lower left", bbox_to_anchor=(0.086, 0.092), frameon=False, ncol=3,
+        [Patch(facecolor=COLORS[RATINGS.index(label)]) for label in legend_ratings],
+        [f"{counts[label]} {RATING_LABELS[label]}" for label in legend_ratings],
+        loc="lower left", bbox_to_anchor=(0.086, 0.092), frameon=False, ncol=len(legend_ratings),
         handlelength=1.1, columnspacing=1.8,
     )
     fig.text(0.095, 0.053, "* Clipping detected", fontsize=10.5, color=MUTED)
@@ -106,6 +117,7 @@ def format_waveform_axes(ax, duration, amplitude, ystep):
 
 
 def plot_before_and_after(raw_folder, analysis, output):
+    """Reuse the original S02 example, with matching time and amplitude axes."""
     fig, axes = plt.subplots(2, 1, figsize=(9.0, 5.2), sharex=True)
     fig.subplots_adjust(left=0.115, right=0.98, bottom=0.14, top=0.77, hspace=0.37)
     fig.text(0.115, 0.935, "Before and after filtering", size=21, weight="bold")
@@ -126,6 +138,7 @@ def plot_before_and_after(raw_folder, analysis, output):
 
 
 def plot_four_conditions(rows, analysis, output):
+    """Keep the original S03 excerpts as illustrations of the four conditions."""
     fig, axes = plt.subplots(2, 2, figsize=(10.2, 6.0), sharex=True, sharey=True)
     fig.subplots_adjust(left=0.10, right=0.985, bottom=0.12, top=0.79,
                         hspace=0.38, wspace=0.13)
@@ -152,7 +165,7 @@ def plot_four_conditions(rows, analysis, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("raw_folder", type=Path, help="Original Data-2 folder")
+    parser.add_argument("raw_folder", type=Path, help="Folder containing the original WAVs")
     parser.add_argument("analysis", type=Path, help="Folder produced by analyze_pcg.py")
     args = parser.parse_args()
     with (args.analysis / "recordings.csv").open(newline="", encoding="utf-8") as file:
