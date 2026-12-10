@@ -33,6 +33,7 @@ RAIL = 32760
 BASELINE = 25
 CUTOFFS = (15, BASELINE, 35)
 UPPER = 400
+POWER_BANDS = ((BASELINE, 50), (50, 100), (100, 200), (200, UPPER))
 CONDITIONS = (
     ("Supine", "Pulmonic"), ("Supine", "Apex"),
     ("Sitting", "Pulmonic"), ("Sitting", "Apex"),
@@ -261,7 +262,8 @@ def analyze(path, out):
     # Describe the 25–400 Hz raw-source spectrum in a single passed window per
     # recording to avoid counting the overlapping windows as independent data.
     best = max(good, key=lambda w: w["acf"], default=None)
-    selected_rms = centroid = high_pct = None
+    selected_rms = centroid = None
+    band_shares = dict.fromkeys(POWER_BANDS)
     if best:
         start, stop = best["start_s"], best["stop_s"]
         # Compare amplitude and spectral content on the same inspected interval.
@@ -272,7 +274,12 @@ def analyze(path, out):
         band_power = np.sum(p_best[band])
         if band_power:
             centroid = float(np.sum(f_best[band] * p_best[band]) / band_power)
-            high_pct = float(100 * np.sum(p_best[(f_best >= 100) & (f_best < 200)]) / band_power)
+            # Use disjoint bands. Only the final band includes its upper edge.
+            for low, high in POWER_BANDS:
+                upper = f_best <= high if high == UPPER else f_best < high
+                band_shares[low, high] = float(
+                    100 * np.sum(p_best[(f_best >= low) & upper]) / band_power
+                )
 
     row = {
         "recording": path.stem, "participant": sid.upper(),
@@ -293,9 +300,13 @@ def analyze(path, out):
         "candidate_bpm": float(np.median(rates)) if len(rates) >= 2 else None,
         "selected_start_s": best["start_s"] if best else None,
         "selected_stop_s": best["stop_s"] if best else None,
-        "selected_spectral_centroid_hz": centroid, "selected_100_to_200_hz_pct": high_pct,
+        "selected_spectral_centroid_hz": centroid,
+        "selected_100_to_200_hz_pct": band_shares[100, 200],
         "waveform": f"figures/{path.stem}.png", "filtered_wav": f"filtered/{path.stem}.wav",
         "selected_filtered_rms_fs": selected_rms,
+        "selected_25_to_50_hz_pct": band_shares[BASELINE, 50],
+        "selected_50_to_100_hz_pct": band_shares[50, 100],
+        "selected_200_to_400_hz_pct": band_shares[200, UPPER],
     }
     # Preserve the input's amplitude scale, without per-file gain changes.
     output_pcm = np.rint(filtered * 32768)
