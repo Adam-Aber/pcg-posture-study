@@ -82,9 +82,6 @@ python src/make_report_figures.py data/raw results
 Open `results/index.html` in a browser to inspect an individual file. Window and sound-pair exports can show the same beat in overlapping windows. The statistical analysis uses participant pairs as its sample.
 
 ## References
-
-BSP Project 4 team. (2026). *PCG posture and sensor placement* [Data set and source code]. GitHub. <https://github.com/Adam-Aber/pcg-posture-study>
-
 Giordano, N., Rosati, S., & Knaflitz, M. (2021). Automated assessment of the quality of phonocardographic recordings through signal-to-noise ratio for home monitoring applications. *Sensors, 21*(21), Article 7246. <https://doi.org/10.3390/s21217246>
 
 Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics, 6*(2), 65–70. <https://www.jstor.org/stable/4615733>
