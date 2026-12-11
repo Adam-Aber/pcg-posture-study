@@ -1,0 +1,7 @@
+outcome,contrast,unit,participants,recordings,status,mixed_effect_estimate,random_intercept_variance
+s1_s2_ratio,site_average,ratio units,6,63,Converged (lbfgs),0.90341509,0.39022356
+s1_s2_ratio,posture_average,ratio units,6,63,Converged (lbfgs),0.37547427,0.39022356
+s1_s2_ratio,posture_by_placement,ratio units,6,63,Converged (lbfgs),0.85782613,0.39022356
+snr_estimate_db,site_average,dB,6,63,Converged (powell),-1.4584037,4.9778361
+snr_estimate_db,posture_average,dB,6,63,Converged (powell),2.4334838,4.9778361
+snr_estimate_db,posture_by_placement,dB,6,63,Converged (powell),-1.4326153,4.9778361

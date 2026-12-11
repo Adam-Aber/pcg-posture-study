@@ -1,91 +1,71 @@
 # PCG posture and sensor placement
 
-BSP Project 4 explores phonocardiography (PCG), the recording of heart sounds. Six participants were recorded **supine and sitting** at the **pulmonic site and apex**. This repository contains the original WAVs, filtered signals, quality checks, and descriptive measurements of frequency content and repeat-to-repeat variation.
+Six participants were recorded sitting and supine at the apex and pulmonic site. This BSP Project 4 repository contains the 72 original phonocardiograms, filtered audio, sound-pair measurements, and participant-level comparisons.
 
-## Which condition gave the clearest recordings?
+## Heart-sound results
 
-**Sitting at the apex gave the most consistently usable recordings in this pilot.** It had the highest fraction of passing windows, **72 of 90 (80.0%)**, and all **18 recordings** had at least two passes. **Supine at the apex had the weakest periodicity**, with **56 of 90 windows passing (62.2%)** and **34 windows failing the periodicity threshold**, compared with 14 at the sitting apex.
+The analysis estimated S1/S2 pairs in **63 of 65 quality-eligible recordings**. Every participant contributed at least one eligible recording with sound-pair estimates in all four conditions. The table shows medians across the six participant means, with recording repeats averaged within each participant and condition.
 
-![Window quality, eligible recordings, and strong recordings in all four conditions](results/key-figures/09-quality-by-condition.png)
+| Posture | Site | Recordings with sound estimates | S1/S2 RMS amplitude ratio | Acoustic SNR estimate |
+| --- | --- | ---: | ---: | ---: |
+| Sitting | Apex | 18 | 2.46 | 25.56 dB |
+| Sitting | Pulmonic | 14 | 1.23 | 27.25 dB |
+| Supine | Apex | 15 | 2.04 | 23.61 dB |
+| Supine | Pulmonic | 16 | 1.20 | 23.51 dB |
 
-The apex led at the sitting posture, and the pulmonic site led at the supine posture. Supine at the pulmonic site had the most strong recordings (**13 of 18**, compared with 12 at the sitting apex). Sitting at the pulmonic site had the highest median filtered RMS across participants. The window counts include overlapping intervals. At a 35 Hz lower cutoff, sitting at the apex and supine at the pulmonic site tied for the most passing windows. These rankings describe signal usability under this screen for the six participants and this recording setup. [Condition quality and cutoff counts](results/condition_quality.csv) · [Paired amplitude comparisons](results/key-figures/04-posture-contrasts.png)
+- **Placement.** The estimated S1/S2 amplitude ratio was higher at the apex in all six participants when averaged across postures. The paired median apex-minus-pulmonic difference was **+0.91 ratio units** (exact two-sided *p* = .03125, Holm-adjusted *p* = .1875). The acoustic SNR estimate favored each site in three participants.
+- **Posture.** Sitting increased estimated acoustic cycle rate by a paired median of **7.17 cycles/min** across sites. At the pulmonic site, the paired median change was **+3.06 dB** for filtered window RMS and **+2.20 dB** for sound-pair RMS. Five of six participants increased for each of these comparisons (unadjusted *p* = .21875 for each).
+- **Posture and placement together.** The apex–pulmonic ratio difference increased with sitting in four of six participants. The median interaction was **+0.96 ratio units** (exact *p* = .6875). The SNR interaction also varied across participants. The paired results are exploratory and none of the Holm-adjusted tests reached .05.
 
-## Annotated signal and filter choice
+![Paired S1/S2 amplitude ratios and estimated acoustic SNR by posture and site](results/key-figures/10-heart-sound-outcomes.png)
 
-![Filtered PCG waveform with tentative S1 and S2 peaks, RMS envelope, and cycle interval](results/key-figures/07-annotated-pcg.png)
+[Condition summaries](results/stats_condition_summary.csv) · [Paired effect sizes and exact tests](results/stats_table.csv) · [Mixed-effects sensitivity](results/mixed_effects.csv)
 
-The markers show two recurring sound pairs in a real recording. Short and long gaps support tentative S1/S2 labels. The analysis used envelope periodicity to score windows and had no synchronized ECG for verifying these labels. [Springer et al. (2016)](https://doi.org/10.1109/TBME.2015.2475278)
+## Recording quality
 
-![Raw and filtered spectra on the same recorded interval with the 25 and 400 Hz cutoffs marked](results/key-figures/08-filter-band.png)
+**Sitting at the apex gave the most consistently usable recordings in this dataset.** It led on passing windows (**72/90, 80.0%**) and eligibility (**18/18**). Supine at the apex had the lowest window pass rate (**56/90, 62.2%**) and 34 windows failed for weak periodicity. Supine at the pulmonic site had the most strong recordings (**13/18** vs. 12/18 at the sitting apex) and tied the sitting apex on passing windows with the 35 Hz lower cutoff.
 
-The **25–400 Hz** range follows a published preprocessing example from Springer's PhysioNet code. The darker shading marks 25–100 Hz, which held most of the measured within-band power. The 15, 25 and 35 Hz lower cutoffs yielded 256, 254 and 233 passing windows, respectively, with the upper cutoff held at 400 Hz. [Springer's filter source](https://github.com/davidspringer/Springer-Segmentation-Code/blob/853cb535247dbea013798683ac343d9526aed973/getSpringerPCGFeatures.m#L55-L57) · [Report methods and citations](docs/methods-and-citations.md)
+![Recording quality and eligibility across posture and placement](results/key-figures/09-quality-by-condition.png)
 
-## What the pilot shows
+Overall, 254 of 360 overlapping windows passed and 65 of 72 recordings had at least two passes. Sitting at the pulmonic site had the highest condition median SNR estimate, while participant-level SNR contrasts were mixed. The usability results apply to the quality screen and recording setup used. [Condition quality and cutoff counts](results/condition_quality.csv)
 
-- **254 of 360 windows** passed screening. **38 recordings** had four or five passing windows, **27** had two or three, and **7** had zero or one. Weak periodicity accounted for 98 of the 106 rejected windows.
-- The **25–400 Hz band-pass** makes recurring heart sounds easier to distinguish in many recordings. A median of 83% of the raw AC power fell below 25 Hz. That band can contain both motion artifact and cardiac content.
-- **Clipping** occurred in `S04_sit_pul_r1` between 1.03 and 2.43 s, `S04_sit_pul_r2` around 13.48 s, and `S06_sit_apx_r1` in three brief bursts around 3.89, 8.29, and 8.99 s. The S06 apex recording had three passing windows clear of those bursts.
+## Annotated signal and frequency content
 
-![Recording quality across participants, postures, placements, and repeats](results/key-figures/01-recording-quality.png)
+![Filtered example with inferred S1 and S2 peaks, RMS envelope, cycle interval, and SNR background](results/key-figures/07-annotated-pcg.png)
 
-[Before and after filtering](results/key-figures/02-before-and-after.png) · [Waveforms across all four conditions](results/key-figures/03-four-conditions.png) · [Condition spectra](results/condition-spectra.png)
+The waveform shows two pairs from the timing-based detector. Shading shows the 80 ms sound intervals and the background interval used for one SNR estimate. S1 and S2 are provisional acoustic labels. The recordings have no synchronized ECG or separate background noise trace. Sensor contact and gain can affect recorded amplitudes. [Methods and limitations](docs/methods-and-citations.md)
 
-## Frequency and repeatability
+![Raw and filtered spectra on the same recorded interval with 25 and 400 Hz cutoffs](results/key-figures/08-filter-band.png)
 
-- **Power was concentrated at the low end of the analyzed band.** Across 65 recordings with at least two passing windows, a median **99.1%** of raw 25–400 Hz power was between **25 and 100 Hz**. The middle half of recordings fell between **98.3% and 99.5%**. The measured distribution reflects the sensor, contact, and any remaining motion as well as cardiac sound.
-- **A recurring cycle could be estimated in 65 recordings.** The median candidate rate was **78.9 cycles per minute**, with a range of **54.4–99.2**. These estimates come from recurrence of the audio envelope and have no synchronized ECG reference.
-- **18 participant–condition sets** had all three repeats pass the recording-level eligibility rule. The median largest-minus-smallest difference within those sets was **4.46 bpm** for candidate cycle rate, **1.32 dB** for filtered RMS, and **2.39 Hz** for spectral centroid. Some sets varied by up to **13.28 bpm** in estimated rate.
+The **25–400 Hz** band follows Springer's published PCG preprocessing cutoffs (Springer, 2019). Across the 65 eligible recordings, the median **25–100 Hz share was 99.1%** of raw 25–400 Hz power. The median 100–200 Hz share was **0.84%**. The measured high-frequency content was limited and the sensor response was uncalibrated. These WAVs offer a weak basis for evaluating the patent's proposed posture-related change in higher-frequency content (Maile & Siejko, 2011). [Measured band shares](results/frequency_summary.csv) · [Filter source](https://github.com/davidspringer/Springer-Segmentation-Code/blob/853cb535247dbea013798683ac343d9526aed973/getSpringerPCGFeatures.m#L55-L57)
 
-[Frequency content figure](results/key-figures/05-frequency-content.png) · [Repeat-to-repeat variation figure](results/key-figures/06-repeat-spread.png)
+## Data and processing
 
-## Dataset
+The four conditions were recorded three times per participant. The **sensor stayed in place between the three repeats within a condition**. The S04 trial blocks are **SupA–SupP–SitP–SitA**, as ordered by the original WAV save timestamps.
 
-The pilot contains **72 WAVs** from **six participants**, with three repeats in each of the four conditions. The files are **30.42–33.11 s** long.
+The input WAVs are 48 kHz, 16-bit PCM with two sample-identical channels. The filtered outputs are full-length mono WAVs at 4 kHz. In `S##_POSTURE_SITE_r#.wav`, posture is `sup` or `sit`, and the site is `pul` or `apx`. The six S04 apex filenames follow the same `apx` convention.
 
-The original WAVs are 48 kHz, 16-bit PCM with two sample-identical channels. The filtered WAVs are full-length mono files at 4 kHz and preserve the original digital amplitude scale. The filenames use the pattern `S##_POSTURE_SITE_r#.wav`. `sup` and `sit` identify posture, `pul` identifies the pulmonic site, and `apx` or `apex` identifies the apex.
+1. Keep one channel, preserve the digital amplitude scale, resample with polyphase antialias filtering, and apply a zero-phase 25–400 Hz Butterworth band-pass.
+2. Screen 8-second windows for envelope autocorrelation, clipping, large transients, and consistency of the candidate cycle rate.
+3. Compute RMS and spectral features on **every passing window**. Report the median of those windows for each recording. The example plots retain a display interval with high autocorrelation.
+4. In passing windows, use the short and long gaps around recurring peaks to estimate S1 and S2. Take the median across accepted sound pairs within each window, then across those windows within each recording.
+5. Average eligible repeats within each participant and condition. Use one paired contrast per participant, two-sided exact sign tests, median paired effects, and Holm adjustment. A separate random-intercept model provides a sensitivity check on S1/S2 ratio and SNR. With six non-tied pairs, the smallest possible unadjusted two-sided *p* is **.03125**.
 
-## Repository layout
+## Files and reproducibility
 
 | Path | Contents |
 | --- | --- |
-| [`data/raw/`](data/raw/) | 72 original WAVs, grouped under `S01/` through `S06/` |
-| [`results/filtered/`](results/filtered/) | 72 filtered WAVs, named to match the originals |
-| [`results/figures/`](results/figures/) | One chart per recording with waveform detail, a power spectrum, and a spectrogram |
-| [`results/key-figures/`](results/key-figures/) | Quality, waveform examples, frequency content, repeat variation, and posture contrasts |
-| [`results/recordings.csv`](results/recordings.csv) | File details, artifact counts, screening results, and exploratory spectral measurements |
-| [`results/windows.csv`](results/windows.csv) | Timing, periodicity, and screening decisions for 360 overlapping windows |
-| [`results/condition_quality.csv`](results/condition_quality.csv) | Window passes and recording eligibility by posture and placement, plus cutoff sensitivity |
-| [`results/frequency_summary.csv`](results/frequency_summary.csv) | Distribution of 25–400 Hz power across sub-bands |
-| [`results/repeatability.csv`](results/repeatability.csv) | Eligible-repeat counts, feature medians, and ranges by participant and condition |
-| [`results/participant_conditions.csv`](results/participant_conditions.csv) | Eligible-repeat counts and median features for each participant and condition |
-| [`results/participant_contrasts.csv`](results/participant_contrasts.csv) | Paired posture and interaction contrasts for each complete participant |
-| [`results/contrast_summary.csv`](results/contrast_summary.csv) | Median, observed range, and sign counts for each contrast |
-| [`results/index.html`](results/index.html) | Offline viewer with recording selection, waveforms, and audio playback. Open the local file after cloning. |
-| [`src/`](src/) | Processing, figure and comparison scripts, plus the HTML viewer template |
-| [`docs/methods-and-citations.md`](docs/methods-and-citations.md) | Report-ready methods, published references, and software credits |
+| [`data/raw/`](data/raw/) | 72 original recordings grouped under S01–S06 |
+| [`results/filtered/`](results/filtered/) and [`results/figures/`](results/figures/) | Filtered WAVs and individual recording plots |
+| [`results/index.html`](results/index.html) | Offline viewer with window metrics and WAV playback |
+| [`results/recordings.csv`](results/recordings.csv) and [`results/windows.csv`](results/windows.csv) | Recording medians and window measurements |
+| [`results/sound_pairs.csv`](results/sound_pairs.csv) | Candidate peak times and features for each accepted pair within each window |
+| [`results/stats_participant_means.csv`](results/stats_participant_means.csv) and [`results/stats_participant_differences.csv`](results/stats_participant_differences.csv) | Participant means and the pairs used in the tests |
+| [`results/stats_table.csv`](results/stats_table.csv) and [`results/mixed_effects.csv`](results/mixed_effects.csv) | Paired effect sizes, exact tests, and recording-level sensitivity estimates |
+| [`results/key-figures/`](results/key-figures/) | Summary and presentation graphics |
+| [`src/`](src/) and [`docs/methods-and-citations.md`](docs/methods-and-citations.md) | Source code, thresholds, formulas, and provenance |
 
-## Processing and quality screening
-
-1. Keep one channel from each sample-identical stereo pair and resample to 4 kHz with polyphase anti-aliasing. Apply a zero-phase Butterworth filter with nominal cutoffs of 25 and 400 Hz.
-2. Screen 8-second windows at 5-second intervals, starting at 1 s. Compute the autocorrelation of a 40 ms RMS envelope to find repeating activity at lags between 0.40 and 1.40 s.
-3. Keep windows with normalized autocorrelation of at least 0.35 and a candidate rate in the largest cluster within ±12% of one of the eligible rates. Exclude windows with samples at or above ±32,760 within a 150 ms margin, or an envelope peak exceeding five times the recording’s 95th-percentile envelope.
-4. For each recording, select the passing window with the highest autocorrelation. Measure 25–400 Hz filtered RMS as a fraction of digital full scale (`selected_filtered_rms_fs`). Estimate power on the same interval from the raw signal using 1-second Welch segments. Compute the 25–400 Hz centroid and the shares of power in four bands spanning 25–400 Hz. The combined 25–100 Hz share sums the first two bands within each recording. The CSV leaves features blank when a recording has no passing window.
-
-## Exploratory summaries
-
-[`describe_recordings.py`](src/describe_recordings.py) uses one selected interval per recording with at least two passing windows. The frequency table reports the median and quartiles across eligible recordings. The cycle rate is the median candidate bpm across a recording’s passing windows. The repeat table records the median and spread for each participant and condition. Spread is the largest value minus the smallest across repeats. Cycle rate is in bpm, the power-weighted mean frequency (spectral centroid) is in Hz, and RMS is expressed in dB relative to digital full scale. The repeat figure uses sets with three eligible repeats to put spreads on the same footing.
-
-[`compare_conditions.py`](src/compare_conditions.py) uses recordings with at least two passing windows and both features available. It converts filtered RMS to dBFS using `20 × log10(RMS)` and summarizes eligible repeats within each participant and condition before taking differences. The [posture contrasts](results/key-figures/04-posture-contrasts.png) are an additional descriptive view of the same recordings.
-
-- **Posture at each site** is sitting minus supine. For the overall posture contrast, average those two changes within each participant.
-- **Posture by placement** is the apex posture change minus the pulmonic posture change.
-- **Across participants**, report the median, observed minimum and maximum, and positive, negative, and zero counts. Each participant contributes one contrast per metric and comparison. Overlapping windows and repeated recordings remain within a participant.
-
-Filtered RMS includes the entire selected window and depends on recording gain and sensor contact. Overlapping windows and repeated recordings remain within a participant. A passing window may contain a recurring single sound or artifact. The dataset lacks synchronized ECG, a separate silence recording, and verified sound labels. Those gaps limit conclusions about individual sound amplitudes, validated heart rate, and true signal-to-noise ratio.
-
-## Reproduce the results
-
-The pipeline was verified with Python 3.12 and the versions in [`requirements.txt`](requirements.txt). From a local clone, run:
+Use Python 3.12 and the packages in [`requirements.txt`](requirements.txt). From the repository root:
 
 ```bash
 python3 -m venv .venv
@@ -95,9 +75,44 @@ python src/analyze_pcg.py data/raw results
 python src/make_key_figures.py data/raw results
 python src/describe_recordings.py results
 python src/compare_conditions.py results
+python src/run_statistics.py results
 python src/make_report_figures.py data/raw results
 ```
 
-Open `results/index.html` in a browser to select a recording and inspect its waveform and window scores. The processing script accepts source names matching the convention above. Use `--min-passing-windows` on the comparison script to check another eligibility threshold. The comparison script replaces its output files in the analysis folder, so copy `recordings.csv` to a separate analysis folder to preserve the primary results when comparing thresholds.
+Open `results/index.html` in a browser to inspect an individual file. Window and sound-pair exports can show the same beat in overlapping windows. The statistical analysis uses participant pairs as its sample.
 
-The [methods and citations](docs/methods-and-citations.md) link each processing step to its source and identify the settings chosen for this project. The annotation, spectrum and condition-ranking graphics are widescreen PNGs for use in PowerPoint.
+## References
+
+BSP Project 4 team. (2026). *PCG posture and sensor placement* [Data set and source code]. GitHub. <https://github.com/Adam-Aber/pcg-posture-study>
+
+Giordano, N., Rosati, S., & Knaflitz, M. (2021). Automated assessment of the quality of phonocardographic recordings through signal-to-noise ratio for home monitoring applications. *Sensors, 21*(21), Article 7246. <https://doi.org/10.3390/s21217246>
+
+Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics, 6*(2), 65–70. <https://www.jstor.org/stable/4615733>
+
+Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering, 9*(3), 90–95. <https://doi.org/10.1109/MCSE.2007.55>
+
+Jaros, R., Koutny, J., Ladrova, M., & Martinek, R. (2023). Novel phonocardiography system for heartbeat detection from various locations. *Scientific Reports, 13*, Article 14392. <https://doi.org/10.1038/s41598-023-41102-8>
+
+Liu, C., Springer, D., & Clifford, G. D. (2017). Performance of an open-source heart sound segmentation algorithm on eight independent databases. *Physiological Measurement, 38*(8), 1730–1745. <https://doi.org/10.1088/1361-6579/aa6e9f>
+
+Maile, K. R., & Siejko, K. Z. (2011). *Determining a patient's posture from mechanical vibrations of the heart* (U.S. Patent No. 8,012,098). U.S. Patent and Trademark Office. <https://patents.google.com/patent/US8012098B2/en>
+
+NumPy Developers. (n.d.). *NumPy* (Version 2.3.5) [Computer software]. <https://numpy.org/>
+
+OpenAI. (n.d.). *Codex* [Computer software]. <https://openai.com/codex/>
+
+Python Software Foundation. (n.d.). *Python* (Version 3.12) [Computer software]. <https://www.python.org/>
+
+SciPy Developers. (n.d.). *SciPy* (Version 1.18.1) [Computer software]. <https://scipy.org/>
+
+Seabold, S., & Perktold, J. (2010). Statsmodels: Econometric and statistical modeling with Python. In S. van der Walt & J. Millman (Eds.), *Proceedings of the 9th Python in Science Conference* (pp. 92–96). <https://doi.org/10.25080/Majora-92bf1922-011>
+
+Springer, D. (2019). *Logistic regression-HSMM-based heart sound segmentation* (Version 1.0) [Computer software]. PhysioNet. <https://doi.org/10.13026/vnt9-kf93>
+
+Springer, D. B., Tarassenko, L., & Clifford, G. D. (2016). Logistic regression-HSMM-based heart sound segmentation. *IEEE Transactions on Biomedical Engineering, 63*(4), 822–832. <https://doi.org/10.1109/TBME.2015.2475278>
+
+Tang, H., Wang, M., Hu, Y., Guo, B., & Li, T. (2021). Automated signal quality assessment for heart sound signal by novel features and evaluation in open public datasets. *BioMed Research International, 2021*, Article 7565398. <https://doi.org/10.1155/2021/7565398>
+
+Welch, P. D. (1967). The use of fast Fourier transform for the estimation of power spectra: A method based on time averaging over short, modified periodograms. *IEEE Transactions on Audio and Electroacoustics, 15*(2), 70–73. <https://doi.org/10.1109/TAU.1967.1161901>
+
+OpenAI Codex assisted with the code, figures, and documentation. The methods page maps the references to the implementation and gives the software versions. [Processing and citations](docs/methods-and-citations.md)

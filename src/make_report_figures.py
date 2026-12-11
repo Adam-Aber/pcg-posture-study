@@ -3,8 +3,8 @@
 
 Run after analyze_pcg.py: python src/make_report_figures.py data/raw results
 See docs/methods-and-citations.md for the source data, methods, and software
-citations. The S1/S2 markers illustrate one excerpt using timing. They are
-not annotations used by the quality screen or by any dataset comparison.
+citations. The S1/S2 markers illustrate the timing-based detector on one
+excerpt. They are estimates without synchronized ECG.
 """
 
 import argparse
@@ -44,23 +44,22 @@ def save(fig, path):
     plt.close(fig)
 
 
-def peak_time(envelope, anchor):
-    """Locate the envelope maximum in a manually inspected 80 ms region."""
-    lo, hi = round((anchor - 0.04) * FS), round((anchor + 0.04) * FS)
-    return (lo + np.argmax(envelope[lo:hi])) / FS
-
-
-def waveform_figure(analysis, output):
-    """Mark two visually selected cycles in the filtered S02 apex recording."""
+def waveform_figure(analysis, example, output):
+    """Illustrate exported sound labels and the acoustic SNR measurement."""
     fs, pcm = wavfile.read(analysis / "filtered" / f"{EXAMPLE}.wav", mmap=True)
     if fs != FS or pcm.ndim != 1:
         raise ValueError(f"{EXAMPLE}: expected the exported {FS} Hz mono recording.")
     filtered = pcm.astype(float) / 32768
     envelope = rms_envelope(filtered)
-    start, stop = 23.12, 24.55
-    # Visual anchors follow a shorter within-pair interval and longer gap
-    # between pairs. Springer et al. (2016) supplies timing context.
-    peaks = [peak_time(envelope, anchor) for anchor in (23.34, 23.59, 24.01, 24.25)]
+    with (analysis / "sound_pairs.csv").open(newline="", encoding="utf-8") as file:
+        pairs = [
+            row for row in csv.DictReader(file)
+            if row["recording"] == EXAMPLE and row["window_start_s"] == example["selected_start_s"]
+        ][3:5]
+    if len(pairs) != 2:
+        raise ValueError(f"{EXAMPLE}: the annotated excerpt needs two complete cycles.")
+    peaks = [float(row[field]) for row in pairs for field in ("s1_s", "s2_s")]
+    start, stop = peaks[0] - 0.22, peaks[3] + 0.30
     interval = peaks[2] - peaks[0]
     fig = new_figure(
         "Two recurring heart-sound pairs in the PCG",
@@ -74,7 +73,7 @@ def waveform_figure(analysis, output):
     ax.plot(seconds, envelope[lo:hi], color="#a26417", lw=1.6, label="40 ms RMS envelope")
     for i, t in enumerate(peaks):
         color = SOUND_COLORS[i % 2]
-        ax.axvspan(t - 0.037, t + 0.037, color=color, alpha=0.13, zorder=0)
+        ax.axvspan(t - 0.04, t + 0.04, color=color, alpha=0.13, zorder=0)
         amplitude = envelope[round(t * FS)]
         ax.scatter(t, amplitude, color=color, s=22, zorder=4)
         ax.annotate(f"Candidate S{i % 2 + 1}", (t, amplitude), (t, 0.232),
@@ -84,9 +83,14 @@ def waveform_figure(analysis, output):
                 arrowprops={"arrowstyle": "<->", "color": INK, "lw": 1.1})
     ax.text((peaks[0] + peaks[2]) / 2, -0.185,
             f"Cycle interval {interval:.3f} s", ha="center", va="top", fontsize=11)
+    gap = peaks[2] - peaks[1]
+    quiet_start, quiet_stop = peaks[1] + 0.3 * gap, peaks[1] + 0.7 * gap
+    ax.axvspan(quiet_start, quiet_stop, color="#b48234", alpha=0.12, zorder=0)
+    ax.text((quiet_start + quiet_stop) / 2, 0.075, "SNR background",
+            ha="center", color="#7c4c0e", fontsize=10)
     ax.set(xlim=(start, stop), ylim=(-0.22, 0.27),
            xlabel="Time in original recording (s)", ylabel="Amplitude (fraction of full scale)")
-    ax.set_xticks(np.arange(23.2, 24.5, 0.2))
+    ax.set_xticks(np.arange(np.ceil(start * 5), np.floor(stop * 5) + 1) / 5)
     ax.legend(loc="lower right", bbox_to_anchor=(1, 1.04), frameon=False, ncol=2)
     save(fig, output / "07-annotated-pcg.png")
 
@@ -202,7 +206,7 @@ def main():
     example = next(r for r in recordings if r["recording"] == EXAMPLE)
     output = args.analysis / "key-figures"
     output.mkdir(exist_ok=True)
-    waveform_figure(args.analysis, output)
+    waveform_figure(args.analysis, example, output)
     filter_figure(args.raw, args.analysis, example, output)
     summary = condition_quality(recordings, windows)
     write_csv(args.analysis / "condition_quality.csv", summary)

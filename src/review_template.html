@@ -112,7 +112,7 @@
       </figure>
       <div class="table-wrap">
         <table aria-label="Screening metrics by time window">
-          <thead><tr><th>Window (s)</th><th>Periodicity</th><th>Candidate bpm</th><th>Result</th></tr></thead>
+          <thead><tr><th>Window (s)</th><th>Periodicity</th><th>Candidate bpm</th><th>Result</th><th>Sound pairs</th><th>S1/S2</th><th>SNR estimate (dB)</th></tr></thead>
           <tbody id="window-rows"></tbody>
         </table>
       </div>
@@ -143,9 +143,9 @@
       <h3>Screening</h3>
       <p>Start at 1 s, take 8 s windows every 5 s, and leave at least 1 s at the end. Calculate the 40 ms RMS envelope and use its maximum normalized autocorrelation at a local peak between 0.40 and 1.40 s. Exclude windows with an autocorrelation below 0.35, samples at or above ±32,760 within a 150 ms margin, or an envelope peak exceeding five times that recording's 95th-percentile envelope. Retain the largest cluster within ±12% of one of the eligible candidate rates. These exploratory thresholds prioritize windows for review. A periodic artifact or a repeated single sound can still pass.</p>
       <p id="sensitivity"></p>
-      <p>Calculate below-25 Hz AC power from the detrended raw Welch spectrum. Low-frequency power can include both movement and cardiac content. Use the strongest passing window for filtered RMS amplitude, raw 25–400 Hz spectral centroid, and the shares of power in four bands spanning 25–400 Hz. Candidate bpm gives a periodicity estimate when two or more windows agree.</p>
+      <p>Calculate below-25 Hz AC power from the detrended raw Welch spectrum. Low-frequency power can include both movement and cardiac content. Measure filtered RMS and raw spectral features in every passing window and use the median per recording. Candidate bpm gives a periodicity estimate when two or more windows agree.</p>
       <h3>What the files support</h3>
-      <p>Use visible recurring patterns to shortlist recordings and windows for manual S1/S2 labeling. The folder lacks a separate silence reference, synchronized ECG, and verified S1/S2 labels, so the screening results cannot establish true SNR or segmentation accuracy. Amplitude reflects the handmade sensor, its gain, and contact. Review flagged intervals before measuring amplitudes.</p>
+      <p>Use the short and long intervals of a repeating pair to estimate S1 and S2. Sound RMS comes from 80 ms around each peak. The SNR estimate uses the quieter middle of the longer gap as the background. The dataset has no reference noise trace or synchronized ECG. Sensor contact and gain affect amplitude.</p>
       <p>The three repeats within a condition belong to the same participant. The exploratory summaries report frequency content and how much the measured features vary across those repeats. The README describes the dataset and the units of the exported measurements.</p>
       <h3>Reproduce the analysis</h3>
       <p>Run the analysis from the repository root using the dependencies in <code>requirements.txt</code>.</p>
@@ -153,8 +153,10 @@
 python src/analyze_pcg.py data/raw results
 python src/make_key_figures.py data/raw results
 python src/describe_recordings.py results
-python src/compare_conditions.py results</code></pre>
-      <p>Method references include <a href="https://doi.org/10.1038/s41598-023-41102-8">Jaros et al. (2023)</a> on PCG acquisition and heart-sound detection, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7929673/">Tang et al. (2021)</a> on quality measures, and the <a href="https://physionet.org/content/hss/1.0/">Springer segmentation package</a> for subsequent S1/S2 analysis.</p>
+python src/compare_conditions.py results
+python src/run_statistics.py results
+python src/make_report_figures.py data/raw results</code></pre>
+      <p>Method references include <a href="https://doi.org/10.1038/s41598-023-41102-8">Jaros et al. (2023)</a> on timing, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7929673/">Tang et al. (2021)</a> on quality measures, and <a href="https://doi.org/10.3390/s21217246">Giordano et al. (2021)</a> on acoustic SNR.</p>
     </div>
   </section>
 </main>
@@ -212,7 +214,7 @@ python src/compare_conditions.py results</code></pre>
     byId('badge').textContent = r.quality;
     byId('metrics').textContent = r.posture + ' · ' + r.placement + ' · ' +
       fmt(r.duration_s, 2) + ' s · ' + r.windows_pass + '/' + r.windows_tested + ' windows passed · ' +
-      fmt(r.candidate_bpm, 1) + ' candidate bpm';
+      fmt(r.candidate_bpm, 1) + ' candidate bpm · ' + r.segmented_windows + ' windows with sound pairs';
     byId('rail-warning').hidden = r.near_rail_samples === 0;
     if (r.near_rail_samples) {
       byId('rail-warning').textContent = r.near_rail_samples + ' samples near full scale at ' +
@@ -228,7 +230,8 @@ python src/compare_conditions.py results</code></pre>
     body.replaceChildren();
     for (const w of data.windows[r.recording]) {
       const row = body.insertRow();
-      const values = [w.start_s + '–' + w.stop_s, fmt(w.acf, 2), fmt(w.candidate_bpm, 1), w.screen_reason];
+      const values = [w.start_s + '–' + w.stop_s, fmt(w.acf, 2), fmt(w.candidate_bpm, 1),
+                      w.screen_reason, w.sound_pairs, fmt(w.s1_s2_ratio, 2), fmt(w.snr_estimate_db, 1)];
       for (const value of values) row.insertCell().textContent = value;
     }
   }

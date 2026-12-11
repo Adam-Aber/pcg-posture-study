@@ -6,7 +6,7 @@ Data, Welch's spectral method, and software citations: docs/methods-and-citation
 Run after analyze_pcg.py: python src/describe_recordings.py results
 The recording is the unit for spectral summaries. A participant in a single
 posture and placement is the unit for repeat spread. These are descriptive
-measurements, with one selected interval contributing per recording.
+measurements, with one median across passing windows per recording.
 """
 
 import argparse
@@ -24,21 +24,20 @@ import numpy as np
 from analyze_pcg import CONDITIONS, FILTERED, INK, POWER_BANDS, write_csv
 
 MIN_PASSES = 2
-FREQUENCY_FIELDS = [f"selected_{low}_to_{high}_hz_pct" for low, high in POWER_BANDS]
+FREQUENCY_FIELDS = [f"median_{low}_to_{high}_hz_pct" for low, high in (*POWER_BANDS, (25, 100))]
 REPEAT_METRICS = (
     ("candidate_bpm", "Cycle rate", "bpm"),
-    ("selected_filtered_rms_fs", "Filtered RMS", "dB"),
-    ("selected_spectral_centroid_hz", "Spectral centroid", "Hz"),
+    ("median_filtered_rms_fs", "Filtered RMS", "dB"),
+    ("median_spectral_centroid_hz", "Spectral centroid", "Hz"),
 )
 
 
 def describe_frequency(eligible):
-    """Summarize shares of raw 25–400 Hz power in each selected interval."""
+    """Summarize the per-recording median shares of raw 25–400 Hz power."""
     shares = np.array([[float(row[field]) for field in FREQUENCY_FIELDS] for row in eligible])
     bands = (*POWER_BANDS, (25, 100))
-    values = (*shares.T, shares[:, 0] + shares[:, 1])
     rows = []
-    for (low, high), measurements in zip(bands, values):
+    for (low, high), measurements in zip(bands, shares.T):
         minimum, q1, median, q3, maximum = np.percentile(measurements, [0, 25, 50, 75, 100])
         rows.append({
             "lower_hz": low, "upper_hz": high, "recordings": len(eligible),
@@ -75,7 +74,7 @@ def describe_repeats(recordings, eligible):
                 values = np.array([float(row[field]) for row in repeats])
                 if unit == "dB":
                     values = 20 * np.log10(values)
-                name = field.removeprefix("selected_").removesuffix("_fs")
+                name = field.removeprefix("median_").removesuffix("_fs")
                 summary[f"{name}_median"] = float(np.median(values)) if len(values) else None
                 summary[f"{name}_spread"] = float(np.ptp(values)) if len(values) >= 2 else None
             rows.append(summary)
@@ -151,7 +150,7 @@ def main():
         row for row in recordings
         if int(row["windows_pass"]) >= MIN_PASSES
         and all(row[field] != "" for field in required)
-        and float(row["selected_filtered_rms_fs"]) > 0
+        and float(row["median_filtered_rms_fs"]) > 0
     ]
     if not eligible:
         parser.error("No recordings have at least two passing windows and all measured features.")

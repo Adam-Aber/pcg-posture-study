@@ -1,0 +1,29 @@
+outcome,unit,posture,placement,participants,recordings,median_participant_mean,min_participant_mean,max_participant_mean
+s1_s2_ratio,ratio units,Supine,Pulmonic,6,16,1.1978145,0.53129748,1.8920533
+s1_s2_ratio,ratio units,Supine,Apex,6,15,2.0356155,0.36522001,2.6309793
+s1_s2_ratio,ratio units,Sitting,Pulmonic,6,14,1.2315595,0.46934565,2.0031956
+s1_s2_ratio,ratio units,Sitting,Apex,6,18,2.4644537,1.0804067,4.6703551
+snr_estimate_db,dB,Supine,Pulmonic,6,16,23.507082,17.669906,31.419871
+snr_estimate_db,dB,Supine,Apex,6,15,23.612754,19.959777,25.667879
+snr_estimate_db,dB,Sitting,Pulmonic,6,14,27.245826,17.940123,32.800541
+snr_estimate_db,dB,Sitting,Apex,6,18,25.556058,20.89906,29.411793
+sound_rms_dbfs,dB,Supine,Pulmonic,6,16,-21.601579,-28.396279,-17.961609
+sound_rms_dbfs,dB,Supine,Apex,6,15,-24.363332,-29.57736,-20.895957
+sound_rms_dbfs,dB,Sitting,Pulmonic,6,14,-17.757532,-31.872072,-16.055622
+sound_rms_dbfs,dB,Sitting,Apex,6,18,-24.484487,-29.518181,-21.167399
+filtered_rms_dbfs,dB,Supine,Pulmonic,6,16,-28.512943,-33.762565,-24.649576
+filtered_rms_dbfs,dB,Supine,Apex,6,16,-30.692308,-35.720886,-26.838758
+filtered_rms_dbfs,dB,Sitting,Pulmonic,6,15,-24.196183,-36.778587,-21.784895
+filtered_rms_dbfs,dB,Sitting,Apex,6,18,-30.512073,-34.945146,-26.690253
+acoustic_rate,cycles/min,Supine,Pulmonic,6,16,73.89742,54.46393,83.548912
+acoustic_rate,cycles/min,Supine,Apex,6,16,77.180518,56.98806,84.755315
+acoustic_rate,cycles/min,Sitting,Pulmonic,6,15,79.94736,66.537263,92.32135
+acoustic_rate,cycles/min,Sitting,Apex,6,18,86.260461,64.118147,94.996432
+spectral_centroid_hz,Hz,Supine,Pulmonic,6,16,42.131655,36.759108,55.872076
+spectral_centroid_hz,Hz,Supine,Apex,6,16,38.764111,35.602211,55.300816
+spectral_centroid_hz,Hz,Sitting,Pulmonic,6,15,41.856705,34.35289,45.895866
+spectral_centroid_hz,Hz,Sitting,Apex,6,18,39.326961,34.310021,43.165056
+power_100_to_200_hz_pct,percentage points,Supine,Pulmonic,6,16,0.77544795,0.27998073,2.1817489
+power_100_to_200_hz_pct,percentage points,Supine,Apex,6,16,1.0757736,0.48006257,1.2173752
+power_100_to_200_hz_pct,percentage points,Sitting,Pulmonic,6,15,0.44767567,0.28222448,2.8420792
+power_100_to_200_hz_pct,percentage points,Sitting,Apex,6,18,0.91969466,0.1888815,1.9500663

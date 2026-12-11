@@ -23,6 +23,7 @@ import numpy as np
 from matplotlib.colors import ListedColormap
 from scipy import ndimage, signal
 from scipy.io import wavfile
+from heart_sounds import MEASURES, measure_cycles
 
 FS = 4000
 ENV_FS = 200
@@ -37,6 +38,8 @@ BASELINE = 25
 CUTOFFS = (15, BASELINE, 35)
 UPPER = 400
 POWER_BANDS = ((BASELINE, 50), (50, 100), (100, 200), (200, UPPER))
+BAND_FIELDS = tuple(f"{low}_to_{high}_hz_pct" for low, high in POWER_BANDS)
+WINDOW_FEATURES = ("filtered_rms_fs", "spectral_centroid_hz", *BAND_FIELDS, "25_to_100_hz_pct")
 CONDITIONS = (
     ("Supine", "Pulmonic"), ("Supine", "Apex"),
     ("Sitting", "Pulmonic"), ("Sitting", "Apex"),
@@ -231,6 +234,29 @@ def recording_figure(row, raw, filtered, env, windows, rail_times, spec, path):
     return zoom_start, zoom_stop
 
 
+def window_features(raw, input_rate, filtered):
+    """Measure RMS and raw Welch spectral features on the same interval."""
+    features = dict.fromkeys(WINDOW_FEATURES)
+    features["filtered_rms_fs"] = float(np.sqrt(np.mean(filtered ** 2)))
+    # Welch (1967): https://doi.org/10.1109/TAU.1967.1161901
+    frequencies, power = signal.welch(raw, input_rate, nperseg=input_rate)
+    in_band = (frequencies >= BASELINE) & (frequencies <= UPPER)
+    total = np.sum(power[in_band])
+    if total:
+        features["spectral_centroid_hz"] = float(np.sum(frequencies[in_band] * power[in_band]) / total)
+        for field, (low, high) in zip(BAND_FIELDS, POWER_BANDS):
+            upper = frequencies <= high if high == UPPER else frequencies < high
+            features[field] = float(100 * np.sum(power[(frequencies >= low) & upper]) / total)
+        features["25_to_100_hz_pct"] = features[BAND_FIELDS[0]] + features[BAND_FIELDS[1]]
+    return features
+
+
+def median_or_none(rows, field):
+    """Summarize available data and leave a blank when no estimate exists."""
+    values = [row[field] for row in rows if row[field] is not None]
+    return float(np.median(values)) if values else None
+
+
 def analyze(path, out):
     """Filter one source WAV, score its windows and write its audio and plot."""
     match = FILENAME.fullmatch(path.stem)
@@ -268,28 +294,29 @@ def analyze(path, out):
     good = [w for w in windows if w["screen_pass"]]
     rates = [w["candidate_bpm"] for w in good]
 
-    # Describe the 25–400 Hz raw-source spectrum in a single passed window per
-    # recording to avoid counting the overlapping windows as independent data.
-    # Welch (1967): https://doi.org/10.1109/TAU.1967.1161901
+    # Retain this interval for the example figure. Recording features below
+    # use all passing windows, reduced to one median per recording.
     best = max(good, key=lambda w: w["acf"], default=None)
-    selected_rms = centroid = None
-    band_shares = dict.fromkeys(POWER_BANDS)
-    if best:
-        start, stop = best["start_s"], best["stop_s"]
-        # Compare amplitude and spectral content on the same inspected interval.
-        selected_rms = float(np.sqrt(np.mean(filtered[start * FS:stop * FS] ** 2)))
-        block = raw[start * input_hz:stop * input_hz]
-        f_best, p_best = signal.welch(block, input_hz, nperseg=input_hz)
-        band = (f_best >= BASELINE) & (f_best <= UPPER)
-        band_power = np.sum(p_best[band])
-        if band_power:
-            centroid = float(np.sum(f_best[band] * p_best[band]) / band_power)
-            # Use disjoint bands. Only the final band includes its upper edge.
-            for low, high in POWER_BANDS:
-                upper = f_best <= high if high == UPPER else f_best < high
-                band_shares[low, high] = float(
-                    100 * np.sum(p_best[(f_best >= low) & upper]) / band_power
-                )
+    beats = []
+    for window in windows:
+        window.update(dict.fromkeys((*WINDOW_FEATURES, *MEASURES)))
+        window["sound_pairs"] = 0
+        if not window["screen_pass"]:
+            continue
+        start, stop = window["start_s"], window["stop_s"]
+        filtered_slice = slice(start * FS, stop * FS)
+        samples = filtered[filtered_slice]
+        window.update(window_features(raw[start * input_hz:stop * input_hz], input_hz, samples))
+        pairs = measure_cycles(samples, envelope[filtered_slice], FS, ENV_FS, window["candidate_bpm"])
+        window["sound_pairs"] = len(pairs)
+        for field in MEASURES:
+            window[field] = median_or_none(pairs, field)
+        for pair in pairs:
+            beats.append({
+                "recording": path.stem, "window_start_s": start,
+                **{field: start + pair[field] for field in ("s1_s", "s2_s", "next_s1_s")},
+                **{field: pair[field] for field in MEASURES},
+            })
 
     row = {
         "recording": path.stem, "participant": sid.upper(),
@@ -310,13 +337,9 @@ def analyze(path, out):
         "candidate_bpm": float(np.median(rates)) if len(rates) >= 2 else None,
         "selected_start_s": best["start_s"] if best else None,
         "selected_stop_s": best["stop_s"] if best else None,
-        "selected_spectral_centroid_hz": centroid,
-        "selected_100_to_200_hz_pct": band_shares[100, 200],
         "waveform": f"figures/{path.stem}.png", "filtered_wav": f"filtered/{path.stem}.wav",
-        "selected_filtered_rms_fs": selected_rms,
-        "selected_25_to_50_hz_pct": band_shares[BASELINE, 50],
-        "selected_50_to_100_hz_pct": band_shares[50, 100],
-        "selected_200_to_400_hz_pct": band_shares[200, UPPER],
+        "segmented_windows": sum(w["sound_pairs"] > 0 for w in good),
+        **{f"median_{field}": median_or_none(good, field) for field in (*WINDOW_FEATURES, *MEASURES)},
     }
     # Preserve the input's amplitude scale, without per-file gain changes.
     output_pcm = np.rint(filtered * 32768)
@@ -327,7 +350,7 @@ def analyze(path, out):
         row, raw, filtered, envelope, windows, rail_times, spec, out / row["waveform"]
     )
     zoom = slice(round(row["detail_start_s"] * FS), round(row["detail_stop_s"] * FS))
-    return row, windows, (filtered[zoom], f_raw[f_raw <= 650], p_raw[f_raw <= 650])
+    return row, windows, beats, (filtered[zoom], f_raw[f_raw <= 650], p_raw[f_raw <= 650])
 
 
 def figure_quality(rows, output):
@@ -453,13 +476,14 @@ def main():
         parser.error("Duplicate participant, posture, placement and repetition identifiers.")
     for folder in ("figures", "filtered"):
         (out / folder).mkdir(parents=True, exist_ok=True)
-    rows, windows_by_name, details = [], {}, []
+    rows, windows_by_name, beats, details = [], {}, [], []
     for path in paths:
-        row, windows, detail = analyze(path, out)
+        row, windows, recording_beats, detail = analyze(path, out)
         print(f'{row["recording"]}: {row["quality"]} ({row["windows_pass"]}/{row["windows_tested"]})',
               flush=True)
         rows.append(row)
         windows_by_name[path.stem] = windows
+        beats.extend(recording_beats)
         details.append(detail)
     figure_quality(rows, out / "quality-overview.png")
     figure_conditions(rows, details, out)
@@ -468,6 +492,9 @@ def main():
         {"recording": name, **window}
         for name, windows in windows_by_name.items() for window in windows
     ])
+    write_csv(out / "sound_pairs.csv", beats, (
+        "recording", "window_start_s", "s1_s", "s2_s", "next_s1_s", *MEASURES,
+    ))
     template_path = Path(__file__).resolve().with_name("review_template.html")
     template = template_path.read_text(encoding="utf-8")
     payload = json.dumps({"recordings": rows, "windows": windows_by_name}, allow_nan=False)

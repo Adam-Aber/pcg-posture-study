@@ -4,8 +4,8 @@
 Data, descriptive statistics, and software citations: docs/methods-and-citations.md.
 
 Run after analyze_pcg.py: python src/compare_conditions.py results
-The inputs are recording-level RMS and spectral features. Beat annotations
-would be required for a separate S1/S2 amplitude-ratio analysis.
+The inputs are recording-level RMS and spectral features. run_statistics.py
+reports the paired tests and the separate heart-sound outcomes.
 """
 
 import argparse
@@ -41,7 +41,7 @@ PARTICIPANT_COLUMNS = ("participant", "metric", "contrast", "difference")
 def participant_conditions(recordings, min_passes):
     """Take the median of eligible repeats, separately for each study cell.
 
-    Eligibility requires the same screened window for both features. Keep an
+    Eligibility requires both recording features to be available. Keep an
     explicit row for every participant × condition, including empty cells.
     """
     grouped = defaultdict(list)
@@ -53,12 +53,12 @@ def participant_conditions(recordings, min_passes):
         for posture, placement in CONDITIONS:
             repeats = grouped.get((participant, posture, placement), [])
             eligible = [
-                (20 * np.log10(float(row["selected_filtered_rms_fs"])),
-                 float(row["selected_100_to_200_hz_pct"]))
+                (20 * np.log10(float(row["median_filtered_rms_fs"])),
+                 float(row["median_100_to_200_hz_pct"]))
                 for row in repeats
                 if int(row["windows_pass"]) >= min_passes
-                and float(row["selected_filtered_rms_fs"] or 0) > 0
-                and row["selected_100_to_200_hz_pct"] != ""
+                and float(row["median_filtered_rms_fs"] or 0) > 0
+                and row["median_100_to_200_hz_pct"] != ""
             ]
             conditions.append({
                 "participant": participant, "posture": posture, "placement": placement,
@@ -157,7 +157,7 @@ def main():
         parser.error("--min-passing-windows must be at least 1")
     with (args.analysis / "recordings.csv").open(newline="", encoding="utf-8") as file:
         recordings = list(csv.DictReader(file))
-    if not recordings or "selected_filtered_rms_fs" not in recordings[0]:
+    if not recordings or "median_filtered_rms_fs" not in recordings[0]:
         parser.error("Run the current analyze_pcg.py on the WAVs to generate recording features.")
 
     conditions = participant_conditions(recordings, args.min_passing_windows)

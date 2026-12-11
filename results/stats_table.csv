@@ -1,0 +1,50 @@
+outcome,contrast,unit,family,paired_participants,non_tied_pairs,positive,negative,ties,median_difference,min_difference,max_difference,sign_effect,p_exact_two_sided,minimum_possible_p,p_holm
+s1_s2_ratio,site_average,ratio units,main_sound_contrasts,6,6,6,0,0,0.90928024,0.22249177,2.1553829,1,0.03125,0.03125,0.1875
+s1_s2_ratio,site_supine,ratio units,additional_contrasts,6,6,5,1,0,0.63717814,-0.16607747,1.3527532,0.66666667,0.21875,0.03125,1
+s1_s2_ratio,site_sitting,ratio units,additional_contrasts,6,6,6,0,0,1.2037502,0.39829802,3.2186188,1,0.03125,0.03125,1
+s1_s2_ratio,posture_average,ratio units,main_sound_contrasts,6,6,5,1,0,0.20974135,-0.31236568,1.6147707,0.66666667,0.21875,0.03125,1
+s1_s2_ratio,posture_pulmonic,ratio units,additional_contrasts,6,6,3,3,0,0.14551138,-0.88067065,0.72496962,0,1,0.03125,1
+s1_s2_ratio,posture_apex,ratio units,additional_contrasts,6,6,5,1,0,0.55107316,-0.21020672,2.6780065,0.66666667,0.21875,0.03125,1
+s1_s2_ratio,posture_by_placement,ratio units,main_sound_contrasts,6,6,4,2,0,0.95687421,-0.5631813,2.1264717,0.33333333,0.6875,0.03125,1
+snr_estimate_db,site_average,dB,main_sound_contrasts,6,6,3,3,0,-1.2018623,-8.2046129,5.5431891,0,1,0.03125,1
+snr_estimate_db,site_supine,dB,additional_contrasts,6,6,3,3,0,-1.0892046,-8.284131,7.3277128,0,1,0.03125,1
+snr_estimate_db,site_sitting,dB,additional_contrasts,6,6,4,2,0,0.573673,-11.901481,3.7586653,0.33333333,0.6875,0.03125,1
+snr_estimate_db,posture_average,dB,main_sound_contrasts,6,6,4,2,0,2.1688092,-1.5143064,4.6361513,0.33333333,0.6875,0.03125,1
+snr_estimate_db,posture_pulmonic,dB,additional_contrasts,6,6,5,1,0,1.4811773,-3.021212,8.3330193,0.66666667,0.21875,0.03125,1
+snr_estimate_db,posture_apex,dB,additional_contrasts,6,6,4,2,0,1.6719169,-3.2988302,6.2760533,0.33333333,0.6875,0.03125,1
+snr_estimate_db,posture_by_placement,dB,main_sound_contrasts,6,6,2,4,0,-1.8286856,-7.3937362,9.2972653,-0.33333333,0.6875,0.03125,1
+sound_rms_dbfs,site_average,dB,additional_contrasts,6,6,1,5,0,-3.8410903,-5.7712062,2.4337821,-0.66666667,0.21875,0.03125,1
+sound_rms_dbfs,site_supine,dB,additional_contrasts,6,6,1,5,0,-2.1202058,-6.696325,2.5136732,-0.66666667,0.21875,0.03125,1
+sound_rms_dbfs,site_sitting,dB,additional_contrasts,6,6,1,5,0,-4.9789321,-7.9000677,2.353891,-0.66666667,0.21875,0.03125,1
+sound_rms_dbfs,posture_average,dB,additional_contrasts,6,6,5,1,0,1.0044869,-3.5556844,3.4206642,0.66666667,0.21875,0.03125,1
+sound_rms_dbfs,posture_pulmonic,dB,additional_contrasts,6,6,5,1,0,2.2007661,-3.4757933,4.3725023,0.66666667,0.21875,0.03125,1
+sound_rms_dbfs,posture_apex,dB,additional_contrasts,6,6,2,4,0,-0.60181517,-3.6355755,4.345783,-0.33333333,0.6875,0.03125,1
+sound_rms_dbfs,posture_by_placement,dB,additional_contrasts,6,6,2,4,0,-1.1686055,-7.2720592,1.8502377,-0.33333333,0.6875,0.03125,1
+filtered_rms_dbfs,site_average,dB,additional_contrasts,6,6,1,5,0,-3.2250251,-5.9567152,1.9066997,-0.66666667,0.21875,0.03125,1
+filtered_rms_dbfs,site_supine,dB,additional_contrasts,6,6,1,5,0,-1.5091087,-6.9919795,1.9799585,-0.66666667,0.21875,0.03125,1
+filtered_rms_dbfs,site_sitting,dB,additional_contrasts,6,6,1,5,0,-4.9134044,-7.6552548,1.8334408,-0.66666667,0.21875,0.03125,1
+filtered_rms_dbfs,posture_average,dB,additional_contrasts,6,6,5,1,0,1.5480632,-3.0892815,4.2901407,0.66666667,0.21875,0.03125,1
+filtered_rms_dbfs,posture_pulmonic,dB,additional_contrasts,6,6,5,1,0,3.059779,-3.0160227,5.1388048,0.66666667,0.21875,0.03125,1
+filtered_rms_dbfs,posture_apex,dB,additional_contrasts,6,6,3,3,0,-0.2521343,-3.1625404,5.325405,0,1,0.03125,1
+filtered_rms_dbfs,posture_by_placement,dB,additional_contrasts,6,6,2,4,0,-1.4313471,-7.0985436,2.0705287,-0.33333333,0.6875,0.03125,1
+acoustic_rate,site_average,cycles/min,additional_contrasts,6,6,5,1,0,2.8063473,-0.0815835,9.4141954,0.66666667,0.21875,0.03125,1
+acoustic_rate,site_supine,cycles/min,additional_contrasts,6,6,4,2,0,3.6066785,-2.499899,12.158912,0.33333333,0.6875,0.03125,1
+acoustic_rate,site_sitting,cycles/min,additional_contrasts,6,6,4,2,0,2.3457941,-4.8523947,12.085215,0.33333333,0.6875,0.03125,1
+acoustic_rate,posture_average,cycles/min,additional_contrasts,6,6,5,1,0,7.1732881,-0.31466883,17.173525,0.66666667,0.21875,0.03125,1
+acoustic_rate,posture_pulmonic,cycles/min,additional_contrasts,6,6,5,1,0,10.17442,-7.607226,19.286462,0.66666667,0.21875,0.03125,1
+acoustic_rate,posture_apex,cycles/min,additional_contrasts,6,6,5,1,0,7.0539878,-1.5185347,19.02857,0.66666667,0.21875,0.03125,1
+acoustic_rate,posture_by_placement,cycles/min,additional_contrasts,6,6,2,4,0,-5.2163393,-9.5416223,14.585114,-0.33333333,0.6875,0.03125,1
+spectral_centroid_hz,site_average,Hz,additional_contrasts,6,6,2,4,0,-3.5190185,-6.4012598,3.2832323,-0.33333333,0.6875,0.03125,1
+spectral_centroid_hz,site_supine,Hz,additional_contrasts,6,6,3,3,0,-2.1502253,-10.07171,5.170667,0,1,0.03125,1
+spectral_centroid_hz,site_sitting,Hz,additional_contrasts,6,6,1,5,0,-1.6464765,-7.8389167,5.8014927,-0.66666667,0.21875,0.03125,1
+spectral_centroid_hz,posture_average,Hz,additional_contrasts,6,6,3,3,0,-2.1419219,-9.1216963,1.6946063,0,1,0.03125,1
+spectral_centroid_hz,posture_pulmonic,Hz,additional_contrasts,6,6,1,5,0,-4.2687201,-9.9762093,5.9351657,-0.66666667,0.21875,0.03125,1
+spectral_centroid_hz,posture_apex,Hz,additional_contrasts,6,6,2,4,0,-2.5906313,-12.385153,2.8973283,-0.33333333,0.6875,0.03125,1
+spectral_centroid_hz,posture_by_placement,Hz,additional_contrasts,6,6,4,2,0,4.0212333,-8.4811187,7.3408997,0.33333333,0.6875,0.03125,1
+power_100_to_200_hz_pct,site_average,percentage points,additional_contrasts,6,6,4,2,0,0.2186622,-1.3087091,0.98304362,0.33333333,0.6875,0.03125,1
+power_100_to_200_hz_pct,site_supine,percentage points,additional_contrasts,6,6,4,2,0,0.22416878,-1.0233444,0.43676085,0.33333333,0.6875,0.03125,1
+power_100_to_200_hz_pct,site_sitting,percentage points,additional_contrasts,6,6,3,3,0,0.15301562,-1.5940737,1.5873554,0,1,0.03125,1
+power_100_to_200_hz_pct,posture_average,percentage points,additional_contrasts,6,6,3,3,0,-0.021887778,-0.26280817,0.47427905,0,1,0.03125,1
+power_100_to_200_hz_pct,posture_pulmonic,percentage points,additional_contrasts,6,6,4,2,0,0.036743073,-0.47593256,0.6603303,0.33333333,0.6875,0.03125,1
+power_100_to_200_hz_pct,posture_apex,percentage points,additional_contrasts,6,6,3,3,0,0.11508223,-0.52786008,0.73269108,0,1,0.03125,1
+power_100_to_200_hz_pct,posture_by_placement,percentage points,additional_contrasts,6,6,3,3,0,-0.071959781,-0.57072931,1.2086236,0,1,0.03125,1
