@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Screen Project 4 PCM WAV recordings and create an offline review.
+"""Screen BSP PCM WAV recordings and create an offline review.
 
 Method, data, and software citations: docs/methods-and-citations.md.
 See the report for the screening rules. No validated heart-sound segmenter
