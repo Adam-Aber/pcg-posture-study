@@ -1,6 +1,12 @@
-# PCG posture and sensor placement
+# Effect of Body Posture on Heart Sound Characteristics at the Cardiac Base and Apex: A 2 × 2 Study of Supine and Sitting Positions
 
-Six participants were recorded sitting and supine at the apex and pulmonic site. This BSP Project 4 repository contains the 72 original phonocardiograms, filtered audio, sound-pair measurements, and participant-level comparisons.
+Biomedical Signal Processing course project (Topic 4: Analysis of PCG Signals Across Different Body Postures and Sensor Placements)
+
+**Team:** Adam Aberbach, Nariman Elsayed, Renata Horváth
+
+**Report:** [Project Report Paper (PDF)](docs/BSP2026_Project_Report.pdf)
+
+Six participants were recorded sitting and supine at the apex and pulmonic site. This repository contains the 72 original phonocardiograms, filtered audio, sound-pair measurements, and participant-level comparisons.
 
 ## Heart-sound results
 
