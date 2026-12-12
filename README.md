@@ -56,6 +56,9 @@ The input WAVs are 48 kHz, 16-bit PCM with two sample-identical channels. The fi
 | Path | Contents |
 | --- | --- |
 | [`data/raw/`](data/raw/) | 72 original recordings grouped under S01–S06 |
+| [`docs/protocol.md`](docs/protocol.md) | Measurement protocol: design, equipment, sensor placement and session procedure |
+| [`data/participants.csv`](data/participants.csv) | Participant sex, age, session start time and recording order |
+| [`data/measurement_log.csv`](data/measurement_log.csv) | One row per recording with condition, repeat, block position, duration and notes |
 | [`results/filtered/`](results/filtered/) and [`results/figures/`](results/figures/) | Filtered WAVs and individual recording plots |
 | [`results/index.html`](results/index.html) | Offline viewer with window metrics and WAV playback |
 | [`results/recordings.csv`](results/recordings.csv) and [`results/windows.csv`](results/windows.csv) | Recording medians and window measurements |
