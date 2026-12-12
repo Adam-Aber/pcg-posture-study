@@ -1,0 +1,7 @@
+participant,sex,age_years,session_start,recording_order,notes
+S01,Male,22,2026-11-24 16:16,SitP-SitA-SupA-SupP,
+S02,Male,23,2026-11-24 16:26,SitP-SitA-SupA-SupP,
+S03,Female,23,2026-11-24 16:49,SupP-SupA-SitA-SitP,
+S04,Female,23,2026-11-24 17:15,SupA-SupP-SitP-SitA,Order taken from the original WAV save timestamps; original apex files were named apex and later renamed apx
+S05,Male,24,2026-12-01 16:44,SitA-SupA-SupP-SitP,
+S06,Male,24,2026-12-01 17:19,SupA-SitA-SitP-SupP,
